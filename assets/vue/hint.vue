@@ -33,7 +33,7 @@
             <div @click="showThisHint(13);">STAGE10 (8)</div>
             <div @click="showThisHint(14);">ALL CLEAR (3)</div>
             <br />
-            <a href="./index.html">メインページ</a>
+            <router-link to="/">メインページ</router-link>
         </div>
     </div>
 </template>
