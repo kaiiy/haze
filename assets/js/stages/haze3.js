@@ -251,7 +251,7 @@ let typeAst = (key_number) => {
 };
 
 let deleteAst = () => {
-	if (1 <= ast_cnt <= 6) {
+	if (ast_cnt > 0) {
 		$('#span-' + ast_cnt).css('opacity', 0);
 		ast_cnt--;
 		ast_list[ast_cnt] = 0;
@@ -280,9 +280,6 @@ $('html').keyup((e) => {
 		switch (e.which) {
 			case 8:
 				deleteAst();
-				break;
-			case 13:
-				typeAst(here + 65);
 				break;
 			case 39: // Key[→]
 				if (canRight()) {
@@ -314,6 +311,10 @@ $('html').keyup((e) => {
 					point[1]++;
 					displayHere();
 				}
+				break;
+
+			default: // Key[A-Z]
+				if (65 <= e.which && e.which <= 90) typeAst(e.which);
 				break;
 		}
 	}
