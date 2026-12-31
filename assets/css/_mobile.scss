@@ -31,7 +31,7 @@
 		}
 	}
 
-	body {
+	body.stage {
 		height: calc(var(--vh) * 100);
 		overscroll-behavior: none;
 		touch-action: manipulation;
@@ -56,7 +56,7 @@
 		left: var(--cx);
 	}
 
-	.stage5 {
+	body.stage5 {
 		--u5: min(calc(var(--game-w) / 100), calc(var(--game-h) / 50));
 		--box-size: calc(var(--u5) * 22);
 		--arrow-size: calc(var(--u5) * 48);
@@ -188,7 +188,7 @@
 
 // スマホの横向きは高さが足りず盤面が小さくなりすぎるため、縦向きを案内する
 @media screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
-	body::after {
+	body.stage::after {
 		content: "スマホを縦向きにしてください。";
 		position: fixed;
 		inset: 0;

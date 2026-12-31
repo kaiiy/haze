@@ -1,36 +1,39 @@
-import { resolve } from 'path';
+import { copyFileSync, mkdirSync } from 'fs';
+import { dirname, resolve } from 'path';
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue'
+import { STAGE_IDS } from './assets/js/order'
 
 const root = resolve(__dirname);
+const outDir = resolve(root, 'dist');
+
+/**
+ * GitHub Pages にはどの URL でも index.html を返す設定がないので、各 URL の位置に index.html を複製する。
+ * /stages/3 には stages/3.html が返る。stage3.html などは SPA になる前の URL。
+ */
+const copyIndexToRoutes = () => ({
+    name: 'copy-index-to-routes',
+    apply: 'build',
+    closeBundle() {
+        const pages = ['404', 'hint', 'allclear'];
+        for (const id of STAGE_IDS) pages.push(`stages/${id}`, `stages/stage${id.replace('-', '_')}`);
+        for (const page of pages) {
+            const file = resolve(outDir, `${page}.html`);
+            mkdirSync(dirname(file), { recursive: true });
+            copyFileSync(resolve(outDir, 'index.html'), file);
+        }
+    },
+});
 
 export default defineConfig({
     root,
-    plugins: [vue()],
-    publicDir: resolve(__dirname, 'public'),
+    plugins: [vue(), copyIndexToRoutes()],
+    publicDir: resolve(root, 'public'),
     build: {
-        outDir: resolve(__dirname, 'dist'),
+        outDir,
         emptyOutDir: true,
         sourcemap: true,
-        rollupOptions: {
-            input: {
-                index: resolve(root, "index.html"),
-                hint: resolve(root, "hint.html"),
-                allclear: resolve(root, "allclear.html"),
-                stage1: resolve(root, 'stages/stage1.html'),
-                stage2: resolve(root, 'stages/stage2.html'),
-                stage3: resolve(root, 'stages/stage3.html'),
-                stage4_1: resolve(root, 'stages/stage4_1.html'),
-                stage4_2: resolve(root, 'stages/stage4_2.html'),
-                stage4_3: resolve(root, 'stages/stage4_3.html'),
-                stage5: resolve(root, 'stages/stage5.html'),
-                stage6: resolve(root, 'stages/stage6.html'),
-                stage7: resolve(root, 'stages/stage7.html'),
-                stage8: resolve(root, 'stages/stage8.html'),
-                stage9_1: resolve(root, 'stages/stage9_1.html'),
-                stage9_2: resolve(root, 'stages/stage9_2.html'),
-                stage10: resolve(root, 'stages/stage10.html'),
-            },
-        },
+        // 画像 (合計約150KB) をすべて JS に埋め込み、画面の切り替え時に通信が起きないようにする
+        assetsInlineLimit: 200 * 1024,
     },
 });
