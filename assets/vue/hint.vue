@@ -4,7 +4,7 @@
             <div class="title">HINT</div>
             <div class="caution">
                 <ul>
-                    <li>ステージのボタンを押した回数分、ヒントが出ます。</li>
+                    <li>右のステージをクリックした回数分、ヒントが出ます。</li>
                     <li>括弧内の数字はヒントの個数です。</li>
                     <li>一番最後のヒントにはクリアまでの操作例を載せています。</li>
                 </ul>
@@ -531,8 +531,6 @@ export default {
             this.$nextTick(() => {
                 const { left } = this.$refs;
                 left.scrollTop = left.scrollHeight;
-                // 縦1列の表示ではページ全体をスクロールする
-                left.lastElementChild.scrollIntoView({ block: "nearest" });
             });
         },
     },

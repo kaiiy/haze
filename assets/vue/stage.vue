@@ -1,4 +1,7 @@
 <template>
+  <div class="sp-caution1000">
+    <p>より広いウィンドウ幅での表示をお願いします。<br /><router-link class="link-button" to="/">メニューに戻る</router-link></p>
+  </div>
   <img v-for="a in v.arrows" v-show="a.visible" :key="a.id" :id="a.id" :src="a.src" class="img-arrow"
     :style="{ transform: `rotate(${a.angle}deg)` }" />
   <template v-if="v.walking !== undefined">
@@ -12,7 +15,6 @@
   </div>
   <!-- クリア画面の下に隠れたら、Tabキーの移動先から外す -->
   <router-link to="/" class="menu-link" aria-label="メニューに戻る" :tabindex="v.cleared ? -1 : undefined"><img src="../img/menu.png" alt="" class="menu-img" /></router-link>
-  <touch-controls @press="press" />
   <div v-if="v.cleared" class="displayClear is-shown">
     <img v-if="v.allclear" src="../img/allclear.png" alt="" id="allclear" />
     <img v-else src="../img/clear.svg" alt="" />
@@ -28,7 +30,6 @@
 import { onMounted, onUnmounted } from 'vue';
 import type { Stage } from '../js/board';
 import type { NextLink } from '../js/order';
-import TouchControls from './touch.vue';
 
 const props = defineProps<{ create: () => Stage; next?: NextLink }>();
 const stage = props.create();
@@ -37,7 +38,6 @@ const v = stage.view;
 const input = (e: KeyboardEvent) => {
   if (!v.cleared) stage.key(e);
 };
-const press = (key: string) => input(new KeyboardEvent('keyup', { key }));
 const toggle = (walking: boolean) => {
   if (!v.cleared) stage.toggle?.(walking);
 };
