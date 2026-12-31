@@ -9,6 +9,10 @@ body.stage {
 	height: 100vh;
 }
 
+// 後に読み込むこのファイルに両方置く。index.scss に置くと、_common の display: none に負ける
+@include caution-overlay(sp-caution, $breakpoint-sp, 10, "body.menu");
+@include caution-overlay(sp-caution1000, $breakpoint-sp1000, 10, "body.stage");
+
 body.stage {
 	--arrow-size: 90vh;
 }
@@ -138,6 +142,10 @@ $box-size: 40vh;
 	}
 }
 
+.sp-caution1000 .link-button {
+	margin-top: 24px;
+}
+
 .wrap {
 	font-size: 10vh;
 	position: absolute;
@@ -184,7 +192,7 @@ $box-size: 40vh;
 }
 
 // PC では画像の代わりに、左上に「く」の字型の線を出す。
-// 条件は _mobile.scss の mobile と逆で、スマホ・タブレットは画像のまま
+// スマホ・タブレットは画像のまま
 @media screen and (min-width: 1050.02px) and (pointer: fine),
 	screen and (min-width: 1050.02px) and (pointer: none) {
 	.menu-link {
@@ -277,5 +285,3 @@ body.stage5 {
 	}
 	-webkit-user-drag: none;
 }
-
-@import "mobile";
