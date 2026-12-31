@@ -2,6 +2,7 @@ import $ from 'jquery';
 
 import 'normalize.css'
 import "/assets/css/haze.scss"
+import { showClear } from '../clear';
 
 let displayHere = () => {
 	$('.box').css('border', '1px solid black');
@@ -63,9 +64,7 @@ let rotateArrow = () => {
 	}
 	if (goalPoint[0] == point[0] && goalPoint[1] == point[1] && change == 0) {
 		$('#ue-img').css('display', 'none');
-		$('.displayClear').css('display', 'block');
-		displayShareButton();
-		setTimeout("alert('Number: 1')", 500);
+		showClear('Number: 1', { label: 'STAGE 4-3 へ進む', href: '/stages/stage4_3.html' });
 		return 0;
 	}
 
@@ -129,16 +128,6 @@ let canDown = () => {
 	}
 	return flag;
 };
-let displayShareButton = () => {
-	let window_width = window.innerWidth;
-	let window_height = window.innerHeight;
-	let clear_width = $('.displayClear img').width();
-	let clear_height = $('.displayClear img').height();
-	$('.share-btn').css({
-		top: window_height / 2 + clear_height / 2 + 'px',
-		right: window_width / 2 - clear_width / 2 + 'px',
-	});
-};
 const width = 4;
 const height = 4;
 let cells = [
@@ -166,8 +155,6 @@ let here = 0;
 let point = [0, 0];
 let goalPoint = [0, 2];
 let startPoint = [0, 0];
-let imgWidth = document.getElementById('ue-img').clientWidth;
-$('#ue-img').css('left', 'calc(50% - ' + imgWidth / 2 + 'px)');
 
 let change = 0;
 $('.changeW').on('click', (event) => {

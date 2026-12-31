@@ -1,6 +1,6 @@
 <template>
     <div class="main-container">
-        <div class="main-left">
+        <div ref="left" class="main-left hint-left">
             <div class="title">HINT</div>
             <div class="caution">
                 <ul>
@@ -11,27 +11,18 @@
             </div>
 
             <div class="caution" v-for="hintMsg in filteredHint" :key="hintMsg.id">
-                <div class="caution-title" v-show="'isShow.msg.boolArray[' + hintMsg.id - 1 + ']'">
-                    ヒント{{ hintMsg.id }}
+                <div class="caution-title">
+                    {{ selectedStage.label }} ヒント {{ hintMsg.id }} / {{ selectedStage.count }}
                 </div>
                 <p v-html="hintMsg.msg"></p>
             </div>
         </div>
         <div class="main-right">
-            <div @click="showThisHint(1);">STAGE1 (5)</div>
-            <div @click="showThisHint(2);">STAGE2 (6)</div>
-            <div @click="showThisHint(3);">STAGE3 (9)</div>
-            <div @click="showThisHint(4);">STAGE4-1 (5)</div>
-            <div @click="showThisHint(5);">STAGE4-2 (3)</div>
-            <div @click="showThisHint(6);">STAGE4-3 (4)</div>
-            <div @click="showThisHint(7);">STAGE5 (4)</div>
-            <div @click="showThisHint(8);">STAGE6 (5)</div>
-            <div @click="showThisHint(9);">STAGE7 (4)</div>
-            <div @click="showThisHint(10);">STAGE8 (5)</div>
-            <div @click="showThisHint(11);">STAGE9-1 (5)</div>
-            <div @click="showThisHint(12);">STAGE9-2 (3)</div>
-            <div @click="showThisHint(13);">STAGE10 (8)</div>
-            <div @click="showThisHint(14);">ALL CLEAR (3)</div>
+            <button v-for="stage in stages" :key="stage.id" type="button"
+                :class="{ 'is-selected': stage.id === isShow.stage.num }"
+                :aria-pressed="stage.id === isShow.stage.num" @click="showThisHint(stage.id)">
+                {{ stage.label }} ({{ stage.count }})
+            </button>
             <br />
             <a href="./index.html">メインページ</a>
         </div>
@@ -39,6 +30,23 @@
 </template>
 
 <script>
+const STAGE_LABELS = [
+    "STAGE 1",
+    "STAGE 2",
+    "STAGE 3",
+    "STAGE 4-1",
+    "STAGE 4-2",
+    "STAGE 4-3",
+    "STAGE 5",
+    "STAGE 6",
+    "STAGE 7",
+    "STAGE 8",
+    "STAGE 9-1",
+    "STAGE 9-2",
+    "STAGE 10",
+    "ALL CLEAR",
+];
+
 export default {
     name: "App",
     data() {
@@ -95,7 +103,7 @@ export default {
                         {
                             id: 1,
                             msg:
-                                "HAZE1のようにSからGに行くだけではクリアできません。盤面全体を紙などに書いてみましょう。",
+                                "STAGE 1のようにSからGに行くだけではクリアできません。盤面全体を紙などに書いてみましょう。",
                         },
                         {
                             id: 2,
@@ -109,7 +117,7 @@ export default {
                         {
                             id: 4,
                             msg:
-                                "SとGから連想されるもの。HAZE1で示されていたように、STARTとGOALです。では、盤面に埋めてみましょう。",
+                                "SとGから連想されるもの。STAGE 1で示されていたように、STARTとGOALです。では、盤面に埋めてみましょう。",
                         },
                         {
                             id: 5,
@@ -218,7 +226,7 @@ export default {
                         {
                             id: 2,
                             msg:
-                                "白の状態では白マスのみ、白黒の状態では白マスと黒マスに行けること、HAZE4-1のEnterの仕様を利用します。丸の状態入換の際、Sに飛ばされることに注意しましょう。",
+                                "白の状態では白マスのみ、白黒の状態では白マスと黒マスに行けること、STAGE 4-1のEnterの仕様を利用します。丸の状態入換の際、Sに飛ばされることに注意しましょう。",
                         },
                         {
                             id: 3,
@@ -236,7 +244,7 @@ export default {
                         {
                             id: 1,
                             msg:
-                                "ここでは存在しないマスが複数あります。Enterによる盤面の変化から考えてもよいですが、別の方向性から考えてみましょう。このとき、HAZE4-1、HAZE4-2での法則では未定義動作が存在します。",
+                                "ここでは存在しないマスが複数あります。Enterによる盤面の変化から考えてもよいですが、別の方向性から考えてみましょう。このとき、STAGE 4-1、STAGE 4-2での法則では未定義動作が存在します。",
                         },
                         {
                             id: 2,
@@ -410,7 +418,7 @@ export default {
                         {
                             id: 1,
                             msg:
-                                "メタ的な考え方ですが、HAZE9-1で黒マスは何個連続していてもスペースがある限り押せたということは次は......?",
+                                "メタ的な考え方ですが、STAGE 9-1で黒マスは何個連続していてもスペースがある限り押せたということは次は......?",
                         },
                         {
                             id: 2,
@@ -450,7 +458,7 @@ export default {
                         {
                             id: 5,
                             msg:
-                                "HAZE6と同様です。各盤面6面がそれぞれアルファベットになっています。",
+                                "STAGE 6と同様です。各盤面6面がそれぞれアルファベットになっています。",
                         },
                         {
                             id: 6,
@@ -492,6 +500,16 @@ export default {
         }
     },
     computed: {
+        stages() {
+            return STAGE_LABELS.map((label, i) => ({
+                id: i + 1,
+                label,
+                count: this.hintMsg[i + 1].msgs.length,
+            }));
+        },
+        selectedStage() {
+            return this.stages[this.isShow.stage.num - 1];
+        },
         filteredHint: function () {
             var rltStage = this.hintMsg.filter(
                 (stage) => stage.id === this.isShow.stage.num
@@ -510,7 +528,10 @@ export default {
                 this.isShow.stage.num = stageNum;
                 this.isShow.msg.num = 1;
             }
-            console.log(this.isShow.msg.num);
+            this.$nextTick(() => {
+                const { left } = this.$refs;
+                left.scrollTop = left.scrollHeight;
+            });
         },
     },
 }

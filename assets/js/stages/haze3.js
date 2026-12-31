@@ -2,6 +2,7 @@ import $ from 'jquery';
 
 import 'normalize.css'
 import "/assets/css/haze.scss"
+import { showClear } from '../clear';
 
 let displayHere = () => {
 	$('.box').css('border', '1px solid black');
@@ -175,16 +176,6 @@ let canDown = () => {
 	}
 	return flag;
 };
-let displayShareButton = () => {
-	let window_width = window.innerWidth;
-	let window_height = window.innerHeight;
-	let clear_width = $('.displayClear img').width();
-	let clear_height = $('.displayClear img').height();
-	$('.share-btn').css({
-		top: window_height / 2 + clear_height / 2 + 'px',
-		right: window_width / 2 - clear_width / 2 + 'px',
-	});
-};
 
 const width = 6;
 const height = 5;
@@ -242,10 +233,8 @@ let typeAst = (key_number) => {
 		}
 	}
 	if (check_cnt == 6) {
-		$('.displayClear').css('display', 'block');
+		showClear('Number: 2', { label: 'STAGE 4-1 へ進む', href: '/stages/stage4_1.html' });
 		clear_flag = true;
-		displayShareButton();
-		setTimeout("alert('Number: 2')", 500);
 	}
 	console.log(ast_list);
 };
@@ -266,12 +255,10 @@ let goalPoint3 = [2, 3];
 let goalPoint4 = [0, 0];
 let goalPoint5 = [5, 2];
 let goalPoint6 = [4, 0];
-let windowHeight = window.innerHeight;
 let ast_list = [0, 0, 0, 0, 0, 0];
 let ast_cnt = 0;
 let clear_flag = false;
 
-$('.img-arrow').css('left', 'calc(50% - ' + (windowHeight * 0.98 * 155 * 0.5) / 909 + 'px)');
 
 displayHere();
 

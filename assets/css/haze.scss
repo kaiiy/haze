@@ -12,7 +12,9 @@ body {
 @include caution-overlay(sp-caution, $breakpoint-sp, 20);
 @include caution-overlay(sp-caution1000, $breakpoint-sp1000, 10);
 
-$arrow-size: 90vh;
+body {
+	--arrow-size: 90vh;
+}
 #ue-img,
 #ue-img2,
 #ue-img3,
@@ -20,8 +22,11 @@ $arrow-size: 90vh;
 #ue-img5,
 #ue-img6 {
 	position: absolute;
-	top: calc((100vh - #{$arrow-size})/2);
-	height: $arrow-size;
+	top: calc((100vh - var(--arrow-size)) / 2);
+	left: 50%;
+	// JS が transform に rotate を入れるので、中央寄せは translate で行う
+	translate: -50% 0;
+	height: var(--arrow-size);
 	pointer-events: none;
 	user-select: none;
 	transform-origin: center;
@@ -62,7 +67,9 @@ $box-size: 40vh;
 	text-align: center;
 	line-height: 10vh;
 	font-size: 5vh;
+	border: 1px solid black;
 	border-radius: 50%;
+	box-sizing: border-box;
 	cursor: pointer;
 }
 
@@ -76,23 +83,66 @@ $box-size: 40vh;
 
 .displayClear {
 	position: absolute;
-	width: 100%;
-	height: 100%;
-	background-color: #66666688;
-	user-select: none;
+	inset: 0;
+	z-index: 11;
 	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3vh;
+	background-color: #f7f7f7;
+	user-select: none;
+	&.is-shown {
+		display: flex;
+	}
 	img {
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
 		height: 30vh;
 		max-width: 70vw;
+		object-fit: contain;
 		-webkit-user-drag: none;
 	}
+	#allclear {
+		height: min(70vh, 100vh - 220px);
+	}
 }
-#allclear {
-	height: 70vh;
+
+.clear-message {
+	margin: 0;
+	font-size: 40px;
+	#allclear ~ & {
+		max-width: 900px;
+		padding: 0 24px;
+		font-size: 20px;
+		line-height: 1.7;
+	}
+}
+
+.clear-links {
+	display: flex;
+	gap: 20px;
+}
+
+.link-button {
+	display: inline-block;
+	padding: 14px 32px;
+	border: 1.5px solid black;
+	color: black;
+	font-size: 22px;
+	line-height: 1;
+	text-decoration: none;
+	transition: background-color 0.1s;
+	&:hover {
+		background-color: black;
+		color: white;
+	}
+	&:focus-visible {
+		outline: 3px solid #0060df;
+		outline-offset: 3px;
+	}
+}
+
+.sp-caution1000 .link-button {
+	margin-top: 24px;
 }
 
 .wrap {
@@ -140,15 +190,30 @@ $box-size: 40vh;
 	z-index: 10;
 }
 
-// stage5 
+// stage5
+.stage5 {
+	--box-size: min(40vh, 25vw);
+	// 90vh、外側の画面端まで、画面中央までのうち、いちばん短い長さに収める
+	--arrow-size: min(
+		90vh,
+		76vw - var(--box-size) - 4vh,
+		24vw + var(--box-size) - 2vh
+	);
+	#ue-img {
+		left: calc(38vw - var(--box-size) / 2);
+	}
+	#ue-img2 {
+		left: calc(62vw + var(--box-size) / 2);
+	}
+}
 .box2 {
 	position: absolute;
 	top: 50%;
    transform: translateY(-50%);
 	border: 1px solid black;
-	width: $box-size;
-	height: $box-size;
-   font-size: calc(#{$box-size} * 0.7);
+	width: var(--box-size);
+	height: var(--box-size);
+   font-size: calc(var(--box-size) * 0.7);
    line-height: 1;
    display: flex;
    align-items: center;
@@ -182,9 +247,4 @@ $box-size: 40vh;
 		opacity: 0.5;
 	}
 	-webkit-user-drag: none;
-}
-
-.share-btn {
-	position: absolute;
-	top: -50%;
 }

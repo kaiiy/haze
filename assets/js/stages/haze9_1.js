@@ -2,6 +2,7 @@ import $ from 'jquery';
 
 import 'normalize.css'
 import "/assets/css/haze.scss"
+import { showClear } from '../clear';
 
 let displayHere = () => {
 	$('.box').css('border', '1px solid black');
@@ -67,9 +68,7 @@ let isDown = () => {
 let rotateArrow = () => {
 	if (goalPoint[0] == point[0] && goalPoint[1] == point[1]) {
 		$('#ue-img').css('display', 'none');
-		$('.displayClear').css('display', 'block');
-		displayShareButton();
-		setTimeout("alert('Number: 2')", 500);
+		showClear('Number: 2', { label: 'STAGE 9-2 へ進む', href: '/stages/stage9_2.html' });
 	} else {
 		$('#ue-img').css('display', 'block');
 	}
@@ -173,16 +172,6 @@ let swapDown = (num) => {
 		cells[here + width * i] = 1;
 	}
 };
-let displayShareButton = () => {
-	let window_width = window.innerWidth;
-	let window_height = window.innerHeight;
-	let clear_width = $('.displayClear img').width();
-	let clear_height = $('.displayClear img').height();
-	$('.share-btn').css({
-		top: window_height / 2 + clear_height / 2 + 'px',
-		right: window_width / 2 - clear_width / 2 + 'px',
-	});
-};
 let width = 5;
 let height = 5;
 let cells = [0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1];
@@ -190,10 +179,8 @@ let here = 9;
 let point = [here % width, Math.floor(here / width)];
 let goalPoint = [3, 4];
 let clear_flag = false;
-let windowHeight = window.innerHeight;
 
 displayHere();
-$('#ue-img').css('left', 'calc(50% - ' + (windowHeight * 0.98 * 155 * 0.5) / 909 + 'px)');
 
 $('html').keyup(
 	((e) => {
