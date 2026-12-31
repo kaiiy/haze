@@ -236,19 +236,35 @@ a {
 			font-size: 17px;
 		}
 	}
-	.page-stages .main-right a {
-		min-height: clamp(64px, 11vh, 96px);
-	}
-
-	// ステージ選択: ALL CLEAR で最後の行を埋め、ヒントページは1行使う
-	.page-stages .main-right {
-		a:nth-of-type(14) {
-			grid-column: span 2;
-			background-color: black;
-			color: white;
+	// ステージ選択: 1行に1つずつ並べる。見出しと戻るボタンは上に固定する
+	.page-stages {
+		.page-header {
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			margin: 0 -20px;
+			background-color: #f7f7f7;
 		}
-		br + a {
-			grid-column: 1 / -1;
+		.main-right {
+			grid-template-columns: 1fr;
+			a {
+				justify-content: space-between;
+				min-height: 60px;
+				padding: 0 20px;
+				font-size: 17px;
+				&::after {
+					content: "";
+					width: 8px;
+					height: 8px;
+					border: solid currentColor;
+					border-width: 1px 1px 0 0;
+					transform: rotate(45deg);
+				}
+			}
+			a:nth-of-type(14) {
+				background-color: black;
+				color: white;
+			}
 		}
 	}
 
