@@ -3,7 +3,7 @@
   <div class="main-container" :class="`page-${page}`">
     <div class="page-header">
       <router-link to="/" class="menu-link" aria-label="トップに戻る" />
-      <div class="title">{{ page === 'about' ? '注意事項' : 'STAGE' }}</div>
+      <div class="title">{{ page === 'about' ? '注意事項' : 'HAZE' }}</div>
     </div>
     <div class="main-left">
       <div class="title">HAZE</div>
