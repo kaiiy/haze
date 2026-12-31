@@ -1,0 +1,244 @@
+// スマホ・タブレット用のステージ表示。
+// 盤面を操作ボタン以外の領域に収める。寸法は、その領域に入る正方形の
+// 1辺の 1/100 (--u) を単位にし、PC表示の vh に対応させる。
+
+@mixin mobile {
+	@media screen and (pointer: coarse), screen and (max-width: 1050px) {
+		@content;
+	}
+}
+@mixin mobile-landscape {
+	@media screen and (pointer: coarse) and (orientation: landscape),
+		screen and (max-width: 1050px) and (orientation: landscape) {
+		@content;
+	}
+}
+
+.touch-controls {
+	display: none;
+}
+
+@include mobile {
+	:root {
+		--vh: 1vh;
+		--gap: 5px;
+		--key-h: clamp(36px, calc(var(--vh) * 6.2), 56px);
+		// 縦向き: 上に盤面、下に操作ボタン (矢印2段 + 文字3段)
+		--controls-h: calc(var(--key-h) * 5 + var(--gap) * 7 + 8px);
+		--game-w: 100vw;
+		--game-h: calc(var(--vh) * 100 - var(--controls-h));
+		--cx: 50vw;
+		--cy: calc(var(--game-h) / 2);
+		--u: min(calc(var(--game-w) / 100), calc(var(--game-h) / 100));
+	}
+	@supports (height: 1dvh) {
+		:root {
+			--vh: 1dvh;
+		}
+	}
+
+	body {
+		height: calc(var(--vh) * 100);
+		overscroll-behavior: none;
+		touch-action: manipulation;
+		--arrow-size: calc(var(--u) * 90);
+	}
+
+	.box {
+		top: var(--cy);
+		left: var(--cx);
+		width: calc(var(--u) * 40);
+		height: calc(var(--u) * 40);
+		font-size: calc(var(--u) * 28);
+	}
+
+	#ue-img,
+	#ue-img2,
+	#ue-img3,
+	#ue-img4,
+	#ue-img5,
+	#ue-img6 {
+		top: calc(var(--cy) - var(--arrow-size) / 2);
+		left: var(--cx);
+	}
+
+	.stage5 {
+		--u5: min(calc(var(--game-w) / 100), calc(var(--game-h) / 50));
+		--box-size: calc(var(--u5) * 22);
+		--arrow-size: calc(var(--u5) * 48);
+
+		.box2 {
+			top: var(--cy);
+			right: auto;
+			transform: translate(-50%, -50%);
+		}
+		#box-1,
+		#ue-img {
+			left: calc(var(--cx) - var(--u5) * 25);
+		}
+		#box-2,
+		#ue-img2 {
+			left: calc(var(--cx) + var(--u5) * 25);
+		}
+	}
+
+	.buttonWB {
+		top: calc(var(--cy) - var(--u) * 48);
+		left: calc(var(--cx) - var(--u) * 48);
+		transform: none;
+		width: calc(var(--u) * 18);
+		height: calc(var(--u) * 18);
+	}
+
+	.wrap {
+		top: calc(var(--cy) - var(--u) * 49);
+		bottom: auto;
+		left: var(--cx);
+		font-size: calc(var(--u) * 8);
+		white-space: nowrap;
+	}
+
+	.menu-img {
+		top: calc(var(--cy) - var(--u) * 48);
+		right: auto;
+		bottom: auto;
+		left: calc(var(--cx) + var(--u) * 48);
+		transform: translateX(-100%);
+		width: max(44px, calc(var(--u) * 13));
+	}
+
+	.clear-message {
+		font-size: 28px;
+		#allclear ~ & {
+			font-size: 16px;
+		}
+	}
+	.clear-links {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+	}
+	.link-button {
+		padding: 14px 20px;
+		font-size: 18px;
+	}
+
+	.touch-controls {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		z-index: 1;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--gap) * 2);
+		width: 100%;
+		height: var(--controls-h);
+		padding: 0 4px 8px;
+	}
+
+	.touch-key {
+		box-sizing: border-box;
+		min-width: 0;
+		height: var(--key-h);
+		margin: 0;
+		padding: 0;
+		border: 1px solid black;
+		border-radius: 4px;
+		background-color: white;
+		color: black;
+		font-family: inherit;
+		font-size: 18px;
+		line-height: 1;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		cursor: pointer;
+		&:active {
+			background-color: black;
+			color: white;
+		}
+	}
+
+	.touch-move {
+		display: grid;
+		grid-template:
+			"back up enter"
+			"left down right" / 1fr 1fr 1fr;
+		gap: var(--gap);
+		width: 100%;
+		max-width: 420px;
+		margin: 0 auto;
+	}
+	.touch-key[class*="-arrow"] {
+		font-size: 24px;
+	}
+	.touch-key-arrowup { grid-area: up; }
+	.touch-key-arrowleft { grid-area: left; }
+	.touch-key-arrowdown { grid-area: down; }
+	.touch-key-arrowright { grid-area: right; }
+	.touch-key-enter { grid-area: enter; }
+	.touch-key-backspace { grid-area: back; }
+
+	.touch-letters {
+		--letter-w: min(calc((100vw - 8px - var(--gap) * 9) / 10), 56px);
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap);
+		.touch-key {
+			width: var(--letter-w);
+		}
+	}
+	.touch-row {
+		display: flex;
+		justify-content: center;
+		gap: var(--gap);
+	}
+	.touch-half {
+		display: flex;
+		gap: var(--gap);
+	}
+}
+
+// 横向き: 左に矢印、中央に盤面、右に文字
+@include mobile-landscape {
+	:root {
+		--key-h: clamp(36px, calc((var(--vh) * 100 - 41px) / 6), 60px);
+		--letter-w: clamp(34px, 4.6vw, 52px);
+		--move-w: clamp(150px, 22vw, 240px);
+		--letters-w: calc(var(--letter-w) * 5 + var(--gap) * 4);
+		--game-w: calc(100vw - var(--move-w) - var(--letters-w) - 32px);
+		--game-h: calc(var(--vh) * 100);
+		--cx: calc(16px + var(--move-w) + var(--game-w) / 2);
+	}
+
+	.touch-controls {
+		// 盤面の上を覆うので、ボタン以外は下の要素を押せるようにする
+		pointer-events: none;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		height: 100%;
+		padding: 0 8px;
+	}
+	.touch-key {
+		pointer-events: auto;
+	}
+	.touch-move {
+		width: var(--move-w);
+		margin: 0;
+		.touch-key {
+			height: clamp(48px, calc(var(--vh) * 17), 72px);
+		}
+	}
+	.touch-letters {
+		--letter-w: inherit;
+		width: var(--letters-w);
+		.touch-key {
+			width: var(--letter-w);
+		}
+	}
+	.touch-row {
+		flex-direction: column;
+		justify-content: flex-start;
+	}
+}

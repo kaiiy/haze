@@ -1,6 +1,7 @@
 import $ from "jquery";
 import "normalize.css";
 import "../../css/haze.scss";
+import "../touch";
 import { showClear } from "../clear";
 
 type Cells = (number | string)[][];

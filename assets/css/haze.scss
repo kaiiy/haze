@@ -9,9 +9,6 @@ body {
 	height: 100vh;
 }
 
-@include caution-overlay(sp-caution, $breakpoint-sp, 20);
-@include caution-overlay(sp-caution1000, $breakpoint-sp1000, 10);
-
 body {
 	--arrow-size: 90vh;
 }
@@ -141,10 +138,6 @@ $box-size: 40vh;
 	}
 }
 
-.sp-caution1000 .link-button {
-	margin-top: 24px;
-}
-
 .wrap {
 	font-size: 10vh;
 	position: absolute;
@@ -248,3 +241,5 @@ $box-size: 40vh;
 	}
 	-webkit-user-drag: none;
 }
+
+@import "mobile";

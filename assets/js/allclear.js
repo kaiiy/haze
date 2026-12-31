@@ -2,6 +2,7 @@ import $ from 'jquery';
 
 import 'normalize.css'
 import "/assets/css/haze.scss"
+import "/assets/js/touch.ts"
 import { showClear } from './clear';
 
 let displayHere = () => {
