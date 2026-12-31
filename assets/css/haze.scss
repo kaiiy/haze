@@ -1,6 +1,6 @@
 @import "common";
 
-body {
+body.stage {
 	background-color: #f7f7f7;
 	position: relative;
 	overflow: hidden;
@@ -9,10 +9,7 @@ body {
 	height: 100vh;
 }
 
-@include caution-overlay(sp-caution, $breakpoint-sp, 20);
-@include caution-overlay(sp-caution1000, $breakpoint-sp1000, 10);
-
-body {
+body.stage {
 	--arrow-size: 90vh;
 }
 #ue-img,
@@ -24,7 +21,7 @@ body {
 	position: absolute;
 	top: calc((100vh - var(--arrow-size)) / 2);
 	left: 50%;
-	// JS が transform に rotate を入れるので、中央寄せは translate で行う
+	// stage.vue が transform に rotate を入れるので、中央寄せは translate で行う
 	translate: -50% 0;
 	height: var(--arrow-size);
 	pointer-events: none;
@@ -141,10 +138,6 @@ $box-size: 40vh;
 	}
 }
 
-.sp-caution1000 .link-button {
-	margin-top: 24px;
-}
-
 .wrap {
 	font-size: 10vh;
 	position: absolute;
@@ -191,7 +184,7 @@ $box-size: 40vh;
 }
 
 // stage5
-.stage5 {
+body.stage5 {
 	--box-size: min(40vh, 25vw);
 	// 90vh、外側の画面端まで、画面中央までのうち、いちばん短い長さに収める
 	--arrow-size: min(
@@ -248,3 +241,5 @@ $box-size: 40vh;
 	}
 	-webkit-user-drag: none;
 }
+
+@import "mobile";

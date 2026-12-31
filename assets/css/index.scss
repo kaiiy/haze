@@ -1,12 +1,9 @@
 @import "common";
 
-body {
+body.menu {
 	background-color: white;
 	font-family: serif;
 }
-
-@include caution-overlay(sp-caution, $breakpoint-sp, 10);
-
 
 .main-container {
 	display: flex;
@@ -74,4 +71,72 @@ a {
 	align-self: flex-start;
 	max-height: 100vh;
 	overflow-y: auto;
+}
+
+// スマホの縦向き: 1列にして、タイトル、ステージ、説明の順に並べる
+@media screen and (max-width: $breakpoint-sp) and (orientation: portrait) {
+	.main-container {
+		flex-direction: column;
+	}
+	.main-left {
+		display: contents;
+	}
+	.title {
+		margin: 24px auto 12px;
+		font-size: 48px;
+	}
+	.main-right {
+		order: 1;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+		box-sizing: border-box;
+		width: 100%;
+		padding: 8px 16px;
+		background-color: white;
+		a, button {
+			width: auto;
+			margin: 0;
+			padding: 14px 4px;
+			font-size: 18px;
+		}
+		br {
+			display: none;
+		}
+		br + a {
+			grid-column: 1 / -1;
+		}
+	}
+	.caution {
+		order: 2;
+		padding: 10px 16px 0;
+		.caution-title {
+			font-size: 20px;
+		}
+		li, p {
+			margin: 12px auto;
+			font-size: 16px;
+		}
+		ul {
+			padding-left: 20px;
+		}
+	}
+
+	// ヒントページ: ボタンを上に固定し、押すたびに増えるヒントをその下に出す
+	.hint-left ~ .main-right {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 6px;
+		a, button {
+			padding: 11px 2px;
+			font-size: 14px;
+		}
+		br + a {
+			grid-column: auto;
+		}
+		position: sticky;
+		top: 0;
+	}
+	.hint-left .caution {
+		scroll-margin-top: 260px;
+	}
 }

@@ -1,0 +1,205 @@
+// スマホ・タブレット用のステージ表示。
+// 盤面を操作ボタン以外の領域に収める。寸法は、その領域に入る正方形の
+// 1辺の 1/100 (--u) を単位にし、PC表示の vh に対応させる。
+
+@mixin mobile {
+	@media screen and (pointer: coarse), screen and (max-width: 1050px) {
+		@content;
+	}
+}
+
+.touch-controls {
+	display: none;
+}
+
+@include mobile {
+	:root {
+		--vh: 1vh;
+		--gap: 5px;
+		--key-h: clamp(36px, calc(var(--vh) * 6.2), 56px);
+		// 上に盤面、下に操作ボタン (矢印2段 + 文字3段)
+		--controls-h: calc(var(--key-h) * 5 + var(--gap) * 7 + 8px);
+		--game-w: 100vw;
+		--game-h: calc(var(--vh) * 100 - var(--controls-h));
+		--cx: 50vw;
+		--cy: calc(var(--game-h) / 2);
+		--u: min(calc(var(--game-w) / 100), calc(var(--game-h) / 100));
+	}
+	@supports (height: 1dvh) {
+		:root {
+			--vh: 1dvh;
+		}
+	}
+
+	body.stage {
+		height: calc(var(--vh) * 100);
+		overscroll-behavior: none;
+		touch-action: manipulation;
+		--arrow-size: calc(var(--u) * 90);
+	}
+
+	.box {
+		top: var(--cy);
+		left: var(--cx);
+		width: calc(var(--u) * 40);
+		height: calc(var(--u) * 40);
+		font-size: calc(var(--u) * 28);
+	}
+
+	#ue-img,
+	#ue-img2,
+	#ue-img3,
+	#ue-img4,
+	#ue-img5,
+	#ue-img6 {
+		top: calc(var(--cy) - var(--arrow-size) / 2);
+		left: var(--cx);
+	}
+
+	body.stage5 {
+		--u5: min(calc(var(--game-w) / 100), calc(var(--game-h) / 50));
+		--box-size: calc(var(--u5) * 22);
+		--arrow-size: calc(var(--u5) * 48);
+
+		.box2 {
+			top: var(--cy);
+			right: auto;
+			transform: translate(-50%, -50%);
+		}
+		#box-1,
+		#ue-img {
+			left: calc(var(--cx) - var(--u5) * 25);
+		}
+		#box-2,
+		#ue-img2 {
+			left: calc(var(--cx) + var(--u5) * 25);
+		}
+	}
+
+	.buttonWB {
+		top: calc(var(--cy) - var(--u) * 48);
+		left: calc(var(--cx) - var(--u) * 48);
+		transform: none;
+		width: calc(var(--u) * 18);
+		height: calc(var(--u) * 18);
+	}
+
+	.wrap {
+		top: calc(var(--cy) - var(--u) * 49);
+		bottom: auto;
+		left: var(--cx);
+		font-size: calc(var(--u) * 8);
+		white-space: nowrap;
+	}
+
+	.menu-img {
+		top: calc(var(--cy) - var(--u) * 48);
+		right: auto;
+		bottom: auto;
+		left: calc(var(--cx) + var(--u) * 48);
+		transform: translateX(-100%);
+		width: max(44px, calc(var(--u) * 13));
+	}
+
+	.clear-message {
+		font-size: 28px;
+		#allclear ~ & {
+			font-size: 16px;
+		}
+	}
+	.clear-links {
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+	}
+	.link-button {
+		padding: 14px 20px;
+		font-size: 18px;
+	}
+
+	.touch-controls {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		z-index: 1;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--gap) * 2);
+		width: 100%;
+		height: var(--controls-h);
+		padding: 0 4px 8px;
+	}
+
+	.touch-key {
+		box-sizing: border-box;
+		min-width: 0;
+		height: var(--key-h);
+		margin: 0;
+		padding: 0;
+		border: 1px solid black;
+		border-radius: 4px;
+		background-color: white;
+		color: black;
+		font-family: inherit;
+		font-size: 18px;
+		line-height: 1;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		cursor: pointer;
+		&:active {
+			background-color: black;
+			color: white;
+		}
+	}
+
+	.touch-move {
+		display: grid;
+		grid-template:
+			"back up enter"
+			"left down right" / 1fr 1fr 1fr;
+		gap: var(--gap);
+		width: 100%;
+		max-width: 420px;
+		margin: 0 auto;
+	}
+	.touch-key[class*="-arrow"] {
+		font-size: 24px;
+	}
+	.touch-key-arrowup { grid-area: up; }
+	.touch-key-arrowleft { grid-area: left; }
+	.touch-key-arrowdown { grid-area: down; }
+	.touch-key-arrowright { grid-area: right; }
+	.touch-key-enter { grid-area: enter; }
+	.touch-key-backspace { grid-area: back; }
+
+	.touch-letters {
+		--letter-w: min(calc((100vw - 8px - var(--gap) * 9) / 10), 56px);
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap);
+		.touch-key {
+			width: var(--letter-w);
+		}
+	}
+	.touch-row {
+		display: flex;
+		justify-content: center;
+		gap: var(--gap);
+	}
+}
+
+// スマホの横向きは高さが足りず盤面が小さくなりすぎるため、縦向きを案内する
+@media screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+	body.stage::after {
+		content: "スマホを縦向きにしてください。";
+		position: fixed;
+		inset: 0;
+		z-index: 12;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #f7f7f7;
+		font-size: 20px;
+	}
+}
