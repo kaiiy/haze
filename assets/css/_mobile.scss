@@ -37,7 +37,7 @@
 		}
 	}
 
-	body {
+	body.stage {
 		height: calc(var(--vh) * 100);
 		overscroll-behavior: none;
 		touch-action: manipulation;
@@ -62,7 +62,7 @@
 		left: var(--cx);
 	}
 
-	.stage5 {
+	body.stage5 {
 		--u5: min(calc(var(--game-w) / 100), calc(var(--game-h) / 50));
 		--box-size: calc(var(--u5) * 22);
 		--arrow-size: calc(var(--u5) * 48);

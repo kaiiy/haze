@@ -24,7 +24,7 @@
                 {{ stage.label }} ({{ stage.count }})
             </button>
             <br />
-            <a href="./index.html">メインページ</a>
+            <router-link to="/">メインページ</router-link>
         </div>
     </div>
 </template>
