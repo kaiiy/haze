@@ -22,7 +22,7 @@ export const showClear = (message: string, next?: ClearLink): void => {
 	}
 
 	// クリア画面の下に隠れる「メニューに戻る」を、Tabキーの移動先から外す
-	document.querySelector(".menu-img")?.closest("a")?.setAttribute("tabindex", "-1");
+	document.querySelector(".menu-link")?.setAttribute("tabindex", "-1");
 
 	overlay.append(text, links);
 	overlay.classList.add("is-shown");

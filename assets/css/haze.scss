@@ -171,16 +171,33 @@ $box-size: 40vh;
 	opacity: 0;
 }
 
-.menu-img {
+// 左上の「く」の字型の線。押せる範囲は 48px 四方にする
+.menu-link {
 	position: absolute;
-	bottom: 5vh;
-	right: 5vh;
-	width: 15vh;
-	&:hover {
-		opacity: 0.6;
-	}
-	-webkit-user-drag: none;
+	top: 24px;
+	left: 24px;
 	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	transition: opacity 0.1s;
+	&::before {
+		content: "";
+		width: 20px;
+		height: 20px;
+		border: solid black;
+		border-width: 0 0 2px 2px;
+		// 回転で左に寄って見えるぶんを右へ戻す
+		transform: translateX(5px) rotate(45deg);
+	}
+	&:hover {
+		opacity: 0.5;
+	}
+	&:focus-visible {
+		outline: 3px solid #0060df;
+	}
 }
 
 // stage5
