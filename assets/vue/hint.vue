@@ -1,7 +1,7 @@
 <template>
     <div class="main-container">
         <div ref="left" class="main-left hint-left">
-            <router-link to="/" class="menu-link hint-back" aria-label="メインページに戻る" />
+            <router-link to="/stages" class="menu-link hint-back" aria-label="ステージ選択に戻る" />
             <div class="title">HINT</div>
             <div class="caution">
                 <ul>
@@ -17,6 +17,10 @@
                 </div>
                 <p v-html="hintMsg.msg"></p>
             </div>
+            <button v-if="selectedStage && isShow.msg.num < selectedStage.count" type="button" class="next-hint"
+                @click="showThisHint(selectedStage.id)">
+                次のヒントを見る ({{ isShow.msg.num + 1 }} / {{ selectedStage.count }})
+            </button>
         </div>
         <div class="main-right">
             <button v-for="stage in stages" :key="stage.id" type="button"
@@ -533,7 +537,7 @@ export default {
                 const { left } = this.$refs;
                 left.scrollTop = left.scrollHeight;
                 // 縦1列の表示ではページ全体をスクロールする
-                left.lastElementChild.scrollIntoView({ block: "nearest" });
+                [...left.querySelectorAll(".caution")].at(-1).scrollIntoView({ block: "nearest" });
             });
         },
     },

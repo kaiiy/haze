@@ -11,7 +11,7 @@
     <template v-for="n in 6" :key="n"><span :id="`span-${n}`" :style="{ opacity: n <= v.typed ? 1 : 0 }">＊</span>{{ ' ' }}</template>
   </div>
   <!-- クリア画面の下に隠れたら、Tabキーの移動先から外す -->
-  <router-link to="/" class="menu-link" aria-label="メニューに戻る" :tabindex="v.cleared ? -1 : undefined"></router-link>
+  <router-link to="/stages" class="menu-link" aria-label="メニューに戻る" :tabindex="v.cleared ? -1 : undefined"></router-link>
   <div class="stage-name">{{ name }}</div>
   <touch-controls @press="press" />
   <div v-if="v.cleared" class="displayClear is-shown">
@@ -20,7 +20,7 @@
     <p class="clear-message">{{ v.message }}</p>
     <div class="clear-links">
       <router-link v-if="next" class="link-button" :to="next.to">{{ next.label }}</router-link>
-      <router-link class="link-button" to="/">メニューに戻る</router-link>
+      <router-link class="link-button" to="/stages">メニューに戻る</router-link>
     </div>
   </div>
 </template>
@@ -52,11 +52,38 @@ const onKeydown = (e: KeyboardEvent) => {
 const onKeyup = (e: KeyboardEvent) => {
   if (held.delete(e.code)) input(e);
 };
+
+// スマホ・タブレット: ボタンのほかに、画面のスワイプでも1マスずつ動かせる
+const SWIPE_PX = 30;
+let swipe: { id: number; x: number; y: number } | undefined;
+const onPointerdown = (e: PointerEvent) => {
+  const onControl = (e.target as Element).closest('.touch-controls, .displayClear, a');
+  swipe = e.pointerType === 'touch' && e.isPrimary && !onControl ? { id: e.pointerId, x: e.clientX, y: e.clientY } : undefined;
+};
+// ブラウザにスクロールとして扱わせない。扱わせると、スワイプ直後の最初のタップが無視される
+const onTouchmove = (e: TouchEvent) => {
+  if (swipe && e.touches.length === 1 && e.cancelable) e.preventDefault();
+};
+const onPointerup = (e: PointerEvent) => {
+  if (swipe?.id !== e.pointerId) return;
+  const dx = e.clientX - swipe.x;
+  const dy = e.clientY - swipe.y;
+  swipe = undefined;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE_PX) return;
+  if (Math.abs(dx) > Math.abs(dy)) press(dx > 0 ? 'ArrowRight' : 'ArrowLeft');
+  else press(dy > 0 ? 'ArrowDown' : 'ArrowUp');
+};
 onMounted(() => {
+  window.addEventListener('pointerdown', onPointerdown);
+  window.addEventListener('pointerup', onPointerup);
+  window.addEventListener('touchmove', onTouchmove, { passive: false });
   window.addEventListener('keydown', onKeydown);
   window.addEventListener('keyup', onKeyup);
 });
 onUnmounted(() => {
+  window.removeEventListener('pointerdown', onPointerdown);
+  window.removeEventListener('pointerup', onPointerup);
+  window.removeEventListener('touchmove', onTouchmove);
   window.removeEventListener('keydown', onKeydown);
   window.removeEventListener('keyup', onKeyup);
 });

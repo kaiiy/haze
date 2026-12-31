@@ -1,6 +1,7 @@
 @import "common";
 
 body.menu {
+	padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
 	background-color: white;
 	font-family: serif;
 }
@@ -73,11 +74,14 @@ a {
 	overflow-y: auto;
 }
 
-.menu-link.hint-back {
+.menu-link.hint-back,
+.page-header,
+.top-nav,
+.next-hint {
 	display: none;
 }
 
-// スマホの縦向き: 1列にして、タイトル、説明、ステージの順に並べる
+// スマホの縦向き: 1列にし、トップ、注意事項、ステージ選択を別ページにする
 @media screen and (max-width: $breakpoint-sp) and (orientation: portrait) {
 	body.menu {
 		background-color: #f7f7f7;
@@ -110,7 +114,7 @@ a {
 		}
 		li, p {
 			margin: 0;
-			font-size: 15px;
+			font-size: 16px;
 		}
 		ul {
 			margin: 0;
@@ -150,8 +154,94 @@ a {
 			display: none;
 		}
 	}
-	// トップ: ALL CLEAR で最後の行を埋め、ヒントページは1行使う
-	.main-left:not(.hint-left) ~ .main-right {
+	.page-top .main-right,
+	.page-top .notes,
+	.page-about .main-right,
+	.page-about .main-left > :not(.notes),
+	.page-about .notes .caution-title,
+	.page-stages .main-left {
+		display: none;
+	}
+	.page-top {
+		padding-bottom: 0;
+		.main-left {
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+			min-height: 100dvh;
+		}
+		.title {
+			margin: auto;
+			font-size: 72px;
+		}
+		.caution:not(.notes) {
+			display: flex;
+			justify-content: space-between;
+			margin: 0;
+			padding: 12px 0;
+			border-top: 1px solid black;
+			.caution-title {
+				margin: 0;
+				line-height: 1.7;
+			}
+		}
+	}
+	.top-nav {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 12px 0 calc(env(safe-area-inset-bottom) + 20px);
+		.link-button {
+			box-sizing: border-box;
+			padding: 19px 20px;
+			border: 1px solid black;
+			font-size: 17px;
+			text-align: center;
+			&:first-child {
+				background-color: black;
+				color: white;
+			}
+			&:active {
+				opacity: 0.6;
+			}
+		}
+	}
+	.page-about,
+	.page-stages {
+		.page-header {
+			display: block;
+			.title {
+				margin: 0;
+				font-size: 22px;
+				line-height: 56px;
+			}
+			.menu-link {
+				top: 4px;
+				left: 4px;
+			}
+		}
+	}
+	.page-about {
+		.page-header {
+			margin-bottom: 16px;
+		}
+		.notes ul {
+			padding: 0;
+			list-style: none;
+		}
+		.notes li {
+			margin: 0;
+			padding: 16px 0;
+			border-top: 1px solid black;
+			font-size: 17px;
+		}
+	}
+	.page-stages .main-right a {
+		min-height: clamp(64px, 11vh, 96px);
+	}
+
+	// ステージ選択: ALL CLEAR で最後の行を埋め、ヒントページは1行使う
+	.page-stages .main-right {
 		a:nth-of-type(14) {
 			grid-column: span 2;
 			background-color: black;
@@ -174,7 +264,7 @@ a {
 		.caution {
 			order: 2;
 			margin: 0 0 12px;
-			scroll-margin: 76px 0 20px;
+			scroll-margin: 76px 0 84px;
 			&:not(:has(ul)) {
 				padding-top: 14px;
 				border-top: 1px solid black;
@@ -185,6 +275,29 @@ a {
 		top: 4px;
 		left: 4px;
 		display: flex;
+	}
+	// 次のヒントは、親指の届く画面の下から出す
+	.next-hint {
+		position: fixed;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 1;
+		display: block;
+		height: calc(env(safe-area-inset-bottom) + 64px);
+		padding: 0 20px env(safe-area-inset-bottom);
+		border: 0;
+		border-radius: 0;
+		background-color: black;
+		color: white;
+		font-family: inherit;
+		font-size: 17px;
+		&:active {
+			background-color: #444;
+		}
+	}
+	.main-container:has(.next-hint) {
+		padding-bottom: calc(env(safe-area-inset-bottom) + 84px);
 	}
 	.hint-left ~ .main-right {
 		position: sticky;

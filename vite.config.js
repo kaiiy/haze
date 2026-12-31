@@ -15,7 +15,7 @@ const copyIndexToRoutes = () => ({
     name: 'copy-index-to-routes',
     apply: 'build',
     closeBundle() {
-        const pages = ['404', 'hint', 'allclear'];
+        const pages = ['404', 'hint', 'allclear', 'about', 'stages', 'stages/index'];
         for (const id of STAGE_IDS) pages.push(`stages/${id}`, `stages/stage${id.replace('-', '_')}`);
         for (const page of pages) {
             const file = resolve(outDir, `${page}.html`);

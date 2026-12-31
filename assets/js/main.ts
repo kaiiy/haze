@@ -48,7 +48,9 @@ const redirect = (to: RouteLocation) => {
 const router = createRouter({
 	history: createWebHistory(),
 	routes: [
-		{ path: '/', component: Top, meta: { title: MENU_TITLE, layout: 'menu' } },
+		{ path: '/', component: Top, props: { page: 'top' }, meta: { title: MENU_TITLE, layout: 'menu' } },
+		{ path: '/about', component: Top, props: { page: 'about' }, meta: { title: MENU_TITLE, layout: 'menu' } },
+		{ path: '/stages', component: Top, props: { page: 'stages' }, meta: { title: MENU_TITLE, layout: 'menu' } },
 		{ path: '/hint', component: Hint, meta: { title: MENU_TITLE, layout: 'menu' } },
 		{ path: '/allclear', component: StageView, props: { name: 'ALL CLEAR', create: allclear }, meta: { title: 'ALL CLEAR', layout: 'stage' } },
 		{

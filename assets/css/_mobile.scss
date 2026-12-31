@@ -17,10 +17,10 @@
 		--vh: 1vh;
 		--gap: 8px;
 		--header-h: 56px;
-		--pad-key-h: clamp(48px, calc(var(--vh) * 8), 64px);
+		--pad-key-h: clamp(56px, calc(var(--vh) * 10), 84px);
 		--letter-h: clamp(40px, calc(var(--vh) * 6.4), 52px);
-		--bottom: 20px;
-		--pad-h: calc(var(--pad-key-h) * 2 + var(--gap));
+		--bottom: calc(env(safe-area-inset-bottom) + 12px);
+		--pad-h: calc(var(--pad-key-h) * 2 + 3px);
 		--letters-h: 0px;
 		--controls-h: calc(var(--pad-h) + var(--letters-h) + var(--bottom));
 		--game-w: 100vw;
@@ -32,8 +32,8 @@
 	// 文字キーを開いた分だけ、ほかの部分を詰める
 	:root.letters-open {
 		--header-h: 48px;
-		--bottom: 10px;
-		--pad-key-h: clamp(40px, calc(var(--vh) * 7), 60px);
+		--bottom: calc(env(safe-area-inset-bottom) + 8px);
+		--pad-key-h: clamp(44px, calc(var(--vh) * 7), 64px);
 		--letters-h: calc(var(--letter-h) * 3 + var(--gap) * 3 + 4px);
 	}
 	@supports (height: 1dvh) {
@@ -45,7 +45,8 @@
 	body.stage {
 		height: calc(var(--vh) * 100);
 		overscroll-behavior: none;
-		touch-action: manipulation;
+		// スワイプを操作に使うので、スクロールさせない
+		touch-action: pinch-zoom;
 		--arrow-size: calc(var(--u) * 90);
 	}
 
@@ -128,6 +129,8 @@
 
 	.displayClear {
 		gap: 20px;
+		// 下に固定したボタンの分だけ、中央を上げる
+		padding-bottom: 150px;
 		img {
 			height: auto;
 			width: min(62vw, 420px);
@@ -147,12 +150,14 @@
 	}
 	.clear-links {
 		flex-direction: column;
-		width: min(100vw - 48px, 340px);
-		margin-top: 12px;
-		gap: 10px;
+		position: absolute;
+		bottom: calc(env(safe-area-inset-bottom) + 20px);
+		width: min(100vw - 40px, 420px);
+		gap: 12px;
 	}
 	.link-button {
-		padding: 17px 20px;
+		box-sizing: border-box;
+		padding: 19px 20px;
 		border: 1px solid black;
 		font-size: 17px;
 		text-align: center;
@@ -177,7 +182,7 @@
 		justify-content: space-between;
 		width: 100%;
 		height: var(--controls-h);
-		padding: 0 12px var(--bottom);
+		padding: 0 0 var(--bottom);
 	}
 
 	.touch-key {
@@ -208,8 +213,8 @@
 			outline-offset: 2px;
 		}
 		svg {
-			width: 24px;
-			height: 24px;
+			width: 28px;
+			height: 28px;
 			fill: none;
 			stroke: currentColor;
 			stroke-width: 1.5;
@@ -218,33 +223,33 @@
 		}
 	}
 
+	// 盤面のマスのように線を共有する3列2行。画面の幅いっぱいに置き、押せる範囲を広く取る
 	.touch-pad {
 		display: grid;
 		grid-template:
-			". . up . ." var(--pad-key-h)
-			"abc left down right enter" var(--pad-key-h) / 1fr 1fr 1fr 1fr 1fr;
-		gap: var(--gap);
+			"abc up enter" var(--pad-key-h)
+			"left down right" var(--pad-key-h) / 1fr 1fr 1fr;
+		gap: 1px;
+		box-sizing: border-box;
 		width: 100%;
-		max-width: 460px;
+		border: solid black;
+		border-width: 1px 0;
+		background-color: black;
+		.touch-key {
+			background-color: #f7f7f7;
+			&:active,
+			&[aria-expanded="true"] {
+				background-color: black;
+				color: white;
+			}
+		}
 	}
 	.touch-up { grid-area: up; }
 	.touch-left { grid-area: left; }
 	.touch-down { grid-area: down; }
 	.touch-right { grid-area: right; }
-	.touch-abc {
-		grid-area: abc;
-		&[aria-expanded="true"] {
-			background-color: #c8c8c8;
-		}
-	}
-	.touch-enter {
-		grid-area: enter;
-		background-color: black;
-		color: white;
-		&:active {
-			background-color: #444;
-		}
-	}
+	.touch-abc { grid-area: abc; }
+	.touch-enter { grid-area: enter; }
 
 	.touch-letters {
 		--key-gap: 5px;
