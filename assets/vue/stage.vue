@@ -11,7 +11,8 @@
     <template v-for="n in 6" :key="n"><span :id="`span-${n}`" :style="{ opacity: n <= v.typed ? 1 : 0 }">＊</span>{{ ' ' }}</template>
   </div>
   <!-- クリア画面の下に隠れたら、Tabキーの移動先から外す -->
-  <router-link to="/" class="menu-link" aria-label="メニューに戻る" :tabindex="v.cleared ? -1 : undefined"><img src="../img/menu.png" alt="" class="menu-img" /></router-link>
+  <router-link to="/" class="menu-link" aria-label="メニューに戻る" :tabindex="v.cleared ? -1 : undefined"></router-link>
+  <div class="stage-name">{{ name }}</div>
   <touch-controls @press="press" />
   <div v-if="v.cleared" class="displayClear is-shown">
     <img v-if="v.allclear" src="../img/allclear.png" alt="" id="allclear" />
@@ -30,7 +31,7 @@ import type { Stage } from '../js/board';
 import type { NextLink } from '../js/order';
 import TouchControls from './touch.vue';
 
-const props = defineProps<{ create: () => Stage; next?: NextLink }>();
+const props = defineProps<{ name: string; create: () => Stage; next?: NextLink }>();
 const stage = props.create();
 const v = stage.view;
 

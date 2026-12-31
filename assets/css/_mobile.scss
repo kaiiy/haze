@@ -1,6 +1,5 @@
-// スマホ・タブレット用のステージ表示。
-// 盤面を操作ボタン以外の領域に収める。寸法は、その領域に入る正方形の
-// 1辺の 1/100 (--u) を単位にし、PC表示の vh に対応させる。
+// スマホ・タブレット用のステージ表示。上から順に、見出し、盤面、操作ボタンを置く。
+// 盤面の寸法は、盤面の領域に入る正方形の1辺の 1/100 (--u) を単位にし、PC表示の vh に対応させる。
 
 @mixin mobile {
 	@media screen and (pointer: coarse), screen and (max-width: 1050px) {
@@ -8,22 +7,34 @@
 	}
 }
 
-.touch-controls {
+.touch-controls,
+.stage-name {
 	display: none;
 }
 
 @include mobile {
 	:root {
 		--vh: 1vh;
-		--gap: 5px;
-		--key-h: clamp(36px, calc(var(--vh) * 6.2), 56px);
-		// 上に盤面、下に操作ボタン (矢印2段 + 文字3段)
-		--controls-h: calc(var(--key-h) * 5 + var(--gap) * 7 + 8px);
+		--gap: 8px;
+		--header-h: 56px;
+		--pad-key-h: clamp(48px, calc(var(--vh) * 8), 64px);
+		--letter-h: clamp(40px, calc(var(--vh) * 6.4), 52px);
+		--bottom: 20px;
+		--pad-h: calc(var(--pad-key-h) * 2 + var(--gap));
+		--letters-h: 0px;
+		--controls-h: calc(var(--pad-h) + var(--letters-h) + var(--bottom));
 		--game-w: 100vw;
-		--game-h: calc(var(--vh) * 100 - var(--controls-h));
+		--game-h: calc(var(--vh) * 100 - var(--header-h) - var(--controls-h));
 		--cx: 50vw;
-		--cy: calc(var(--game-h) / 2);
+		--cy: calc(var(--header-h) + var(--game-h) / 2);
 		--u: min(calc(var(--game-w) / 100), calc(var(--game-h) / 100));
+	}
+	// 文字キーを開いた分だけ、ほかの部分を詰める
+	:root.letters-open {
+		--header-h: 48px;
+		--bottom: 10px;
+		--pad-key-h: clamp(40px, calc(var(--vh) * 7), 60px);
+		--letters-h: calc(var(--letter-h) * 3 + var(--gap) * 3 + 4px);
 	}
 	@supports (height: 1dvh) {
 		:root {
@@ -36,6 +47,29 @@
 		overscroll-behavior: none;
 		touch-action: manipulation;
 		--arrow-size: calc(var(--u) * 90);
+	}
+
+	.stage-name {
+		position: absolute;
+		top: 0;
+		left: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: var(--header-h);
+		font-size: 17px;
+		letter-spacing: 0.08em;
+	}
+
+	.menu-link {
+		top: calc((var(--header-h) - 48px) / 2);
+		left: 4px;
+		&::before {
+			width: 12px;
+			height: 12px;
+			transform: translateX(3px) rotate(45deg);
+		}
 	}
 
 	.box {
@@ -92,29 +126,49 @@
 		white-space: nowrap;
 	}
 
-	.menu-img {
-		top: calc(var(--cy) - var(--u) * 48);
-		right: auto;
-		bottom: auto;
-		left: calc(var(--cx) + var(--u) * 48);
-		transform: translateX(-100%);
-		width: max(44px, calc(var(--u) * 13));
+	.displayClear {
+		gap: 20px;
+		font-family: $ui-font;
+		img {
+			height: auto;
+			width: min(62vw, 420px);
+			max-height: 34vh;
+		}
+		#allclear {
+			width: min(86vw, 640px);
+			height: auto;
+			max-height: 50vh;
+		}
 	}
-
 	.clear-message {
-		font-size: 28px;
+		font-size: 22px;
+		font-weight: 600;
 		#allclear ~ & {
-			font-size: 16px;
+			font-size: 15px;
+			font-weight: 400;
 		}
 	}
 	.clear-links {
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 12px;
+		flex-direction: column;
+		width: min(100vw - 48px, 340px);
+		margin-top: 12px;
+		gap: 10px;
 	}
 	.link-button {
-		padding: 14px 20px;
-		font-size: 18px;
+		padding: 17px 20px;
+		border: 0;
+		border-radius: 14px;
+		background-color: #e9e9eb;
+		font-size: 16px;
+		font-weight: 600;
+		text-align: center;
+		&:first-child:not(:last-child) {
+			background-color: black;
+			color: white;
+		}
+		&:active {
+			opacity: 0.6;
+		}
 	}
 
 	.touch-controls {
@@ -125,67 +179,108 @@
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
-		gap: calc(var(--gap) * 2);
+		align-items: center;
+		justify-content: space-between;
 		width: 100%;
 		height: var(--controls-h);
-		padding: 0 4px 8px;
+		padding: 0 12px var(--bottom);
+		font-family: $ui-font;
 	}
 
 	.touch-key {
 		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 		min-width: 0;
-		height: var(--key-h);
 		margin: 0;
 		padding: 0;
-		border: 1px solid black;
-		border-radius: 4px;
+		border: 0;
+		border-radius: 14px;
 		background-color: white;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
 		color: black;
 		font-family: inherit;
-		font-size: 18px;
+		font-size: 15px;
+		font-weight: 600;
 		line-height: 1;
 		touch-action: manipulation;
 		-webkit-tap-highlight-color: transparent;
 		cursor: pointer;
+		transition: transform 0.1s, background-color 0.1s;
 		&:active {
-			background-color: black;
-			color: white;
+			transform: scale(0.94);
+			background-color: #d9d9dc;
+		}
+		&:focus-visible {
+			outline: 3px solid #0060df;
+			outline-offset: 2px;
+		}
+		svg {
+			width: 24px;
+			height: 24px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 2;
+			stroke-linecap: round;
+			stroke-linejoin: round;
 		}
 	}
 
-	.touch-move {
+	.touch-pad {
 		display: grid;
 		grid-template:
-			"back up enter"
-			"left down right" / 1fr 1fr 1fr;
+			". . up . ." var(--pad-key-h)
+			"abc left down right enter" var(--pad-key-h) / 1fr 1fr 1fr 1fr 1fr;
 		gap: var(--gap);
 		width: 100%;
-		max-width: 420px;
-		margin: 0 auto;
+		max-width: 460px;
 	}
-	.touch-key[class*="-arrow"] {
-		font-size: 24px;
+	.touch-up { grid-area: up; }
+	.touch-left { grid-area: left; }
+	.touch-down { grid-area: down; }
+	.touch-right { grid-area: right; }
+	.touch-abc {
+		grid-area: abc;
+		background-color: #e4e4e7;
+		box-shadow: none;
+		&[aria-expanded="true"] {
+			background-color: #c9c9ce;
+		}
 	}
-	.touch-key-arrowup { grid-area: up; }
-	.touch-key-arrowleft { grid-area: left; }
-	.touch-key-arrowdown { grid-area: down; }
-	.touch-key-arrowright { grid-area: right; }
-	.touch-key-enter { grid-area: enter; }
-	.touch-key-backspace { grid-area: back; }
+	.touch-enter {
+		grid-area: enter;
+		background-color: black;
+		box-shadow: none;
+		color: white;
+		&:active {
+			background-color: #444;
+		}
+	}
 
 	.touch-letters {
-		--letter-w: min(calc((100vw - 8px - var(--gap) * 9) / 10), 56px);
+		--key-gap: 5px;
+		--letter-w: min(calc((100vw - 24px - var(--key-gap) * 9) / 10), 56px);
 		display: flex;
 		flex-direction: column;
 		gap: var(--gap);
 		.touch-key {
 			width: var(--letter-w);
+			height: var(--letter-h);
+			border-radius: 8px;
+			font-size: 19px;
+			font-weight: 400;
+		}
+		.touch-backspace {
+			width: calc(var(--letter-w) * 1.5);
+			background-color: #e4e4e7;
+			box-shadow: none;
 		}
 	}
 	.touch-row {
 		display: flex;
 		justify-content: center;
-		gap: var(--gap);
+		gap: var(--key-gap);
 	}
 }
 
@@ -200,6 +295,7 @@
 		align-items: center;
 		justify-content: center;
 		background-color: #f7f7f7;
-		font-size: 20px;
+		font-family: $ui-font;
+		font-size: 18px;
 	}
 }

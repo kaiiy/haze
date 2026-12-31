@@ -2,6 +2,9 @@
 
 $breakpoint-sp: 700px;
 
+// スマホ・タブレットの操作部分と説明文に使う書体
+$ui-font: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+
 // Common global styles
 * {
   user-select: none;

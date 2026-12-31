@@ -73,70 +73,152 @@ a {
 	overflow-y: auto;
 }
 
-// スマホの縦向き: 1列にして、タイトル、ステージ、説明の順に並べる
+.menu-link.hint-back {
+	display: none;
+}
+
+// スマホの縦向き: 1列にして、タイトル、説明、ステージの順に並べる
 @media screen and (max-width: $breakpoint-sp) and (orientation: portrait) {
+	body.menu {
+		background-color: #f7f7f7;
+		-webkit-tap-highlight-color: transparent;
+	}
 	.main-container {
 		flex-direction: column;
+		margin: 0;
+		padding: 0 20px 40px;
+		font-family: $ui-font;
 	}
-	.main-left {
-		display: contents;
+	.main-left,
+	.main-right {
+		width: 100%;
 	}
 	.title {
-		margin: 24px auto 12px;
-		font-size: 48px;
+		margin: 56px auto 40px;
+		font-family: serif;
+		font-size: 56px;
+		letter-spacing: 0.12em;
+		// 最後の文字の後ろに付く字間のぶん、中央へ戻す
+		text-indent: 0.12em;
+	}
+	.caution {
+		margin-bottom: 20px;
+		padding: 0;
+		.caution-title {
+			margin-bottom: 6px;
+			border: 0;
+			color: #666;
+			font-size: 13px;
+			font-weight: 600;
+		}
+		li, p {
+			margin: 0;
+			font-size: 15px;
+		}
+		ul {
+			margin: 0;
+			padding-left: 1.2em;
+		}
+		li + li {
+			margin-top: 8px;
+		}
 	}
 	.main-right {
-		order: 1;
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 8px;
-		box-sizing: border-box;
-		width: 100%;
-		padding: 8px 16px;
-		background-color: white;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 10px;
+		margin-top: 16px;
 		a, button {
+			display: flex;
+			align-items: center;
+			justify-content: center;
 			width: auto;
+			min-height: 56px;
 			margin: 0;
-			padding: 14px 4px;
-			font-size: 18px;
+			padding: 0 4px;
+			border: 0;
+			border-radius: 14px;
+			background-color: white;
+			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+			font-family: inherit;
+			font-size: 15px;
+			font-weight: 600;
+			&:active {
+				opacity: 0.6;
+			}
 		}
 		br {
 			display: none;
 		}
+	}
+	// トップ: ALL CLEAR で最後の行を埋め、ヒントページは1行使う
+	.main-left:not(.hint-left) ~ .main-right {
+		a:nth-of-type(14) {
+			grid-column: span 2;
+			background-color: black;
+			color: white;
+		}
 		br + a {
 			grid-column: 1 / -1;
-		}
-	}
-	.caution {
-		order: 2;
-		padding: 10px 16px 0;
-		.caution-title {
-			font-size: 20px;
-		}
-		li, p {
-			margin: 12px auto;
-			font-size: 16px;
-		}
-		ul {
-			padding-left: 20px;
+			background-color: #e4e4e7;
+			box-shadow: none;
 		}
 	}
 
-	// ヒントページ: ボタンを上に固定し、押すたびに増えるヒントをその下に出す
+	// ヒントページ: ステージのボタンを横に並べて上に固定し、ヒントをその下に出す
+	.hint-left {
+		display: contents;
+		.title {
+			order: 0;
+			margin: 0;
+			font-size: 22px;
+			line-height: 56px;
+		}
+		.caution {
+			order: 2;
+			margin: 0 0 12px;
+			scroll-margin: 76px 0 20px;
+			&:not(:has(ul)) {
+				padding: 16px;
+				border-radius: 14px;
+				background-color: white;
+				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+			}
+		}
+	}
+	.menu-link.hint-back {
+		top: 4px;
+		left: 4px;
+		display: flex;
+	}
 	.hint-left ~ .main-right {
-		grid-template-columns: repeat(3, 1fr);
-		gap: 6px;
-		a, button {
-			padding: 11px 2px;
-			font-size: 14px;
-		}
-		br + a {
-			grid-column: auto;
-		}
 		position: sticky;
 		top: 0;
-	}
-	.hint-left .caution {
-		scroll-margin-top: 260px;
+		z-index: 1;
+		order: 1;
+		display: flex;
+		flex-direction: row;
+		gap: 8px;
+		width: auto;
+		margin: 0 -20px 12px;
+		padding: 8px 20px;
+		overflow-x: auto;
+		background-color: #f7f7f7;
+		scrollbar-width: none;
+		button {
+			flex: none;
+			min-height: 44px;
+			padding: 0 16px;
+			border-radius: 22px;
+			font-size: 14px;
+			&.is-selected {
+				background-color: black;
+				color: white;
+			}
+		}
+		// 左上の線で戻れるので、重ねて出さない
+		a {
+			display: none;
+		}
 	}
 }

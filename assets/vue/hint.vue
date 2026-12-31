@@ -1,6 +1,7 @@
 <template>
     <div class="main-container">
         <div ref="left" class="main-left hint-left">
+            <router-link to="/" class="menu-link hint-back" aria-label="メインページに戻る" />
             <div class="title">HINT</div>
             <div class="caution">
                 <ul>
