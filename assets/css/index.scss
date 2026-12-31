@@ -140,25 +140,3 @@ a {
 		scroll-margin-top: 260px;
 	}
 }
-
-// スマホの横向き: 2列のまま文字を小さくする
-@media screen and (max-height: 500px) and (orientation: landscape) {
-	.title {
-		margin: 16px auto;
-		font-size: 48px;
-	}
-	.main-right a,
-	.main-right button {
-		padding: 12px;
-		font-size: 20px;
-	}
-	.caution {
-		.caution-title {
-			font-size: 20px;
-		}
-		li, p {
-			margin: 12px auto;
-			font-size: 16px;
-		}
-	}
-}

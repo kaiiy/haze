@@ -7,11 +7,8 @@
     </div>
     <div class="touch-letters">
       <div v-for="row in letterRows" :key="row" class="touch-row">
-        <!-- 横向きでは5文字ずつに折り返す -->
-        <div v-for="half in [row.slice(0, 5), row.slice(5)]" :key="half" class="touch-half">
-          <button v-for="letter in half" :key="letter" type="button" class="touch-key" @mousedown.prevent
-            @click="emit('press', letter.toLowerCase())">{{ letter }}</button>
-        </div>
+        <button v-for="letter in row" :key="letter" type="button" class="touch-key" @mousedown.prevent
+          @click="emit('press', letter.toLowerCase())">{{ letter }}</button>
       </div>
     </div>
   </div>
