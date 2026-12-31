@@ -7,12 +7,6 @@
 		@content;
 	}
 }
-@mixin mobile-landscape {
-	@media screen and (pointer: coarse) and (orientation: landscape),
-		screen and (max-width: 1050px) and (orientation: landscape) {
-		@content;
-	}
-}
 
 .touch-controls {
 	display: none;
@@ -23,7 +17,7 @@
 		--vh: 1vh;
 		--gap: 5px;
 		--key-h: clamp(36px, calc(var(--vh) * 6.2), 56px);
-		// 縦向き: 上に盤面、下に操作ボタン (矢印2段 + 文字3段)
+		// 上に盤面、下に操作ボタン (矢印2段 + 文字3段)
 		--controls-h: calc(var(--key-h) * 5 + var(--gap) * 7 + 8px);
 		--game-w: 100vw;
 		--game-h: calc(var(--vh) * 100 - var(--controls-h));
@@ -193,52 +187,19 @@
 		justify-content: center;
 		gap: var(--gap);
 	}
-	.touch-half {
-		display: flex;
-		gap: var(--gap);
-	}
 }
 
-// 横向き: 左に矢印、中央に盤面、右に文字
-@include mobile-landscape {
-	:root {
-		--key-h: clamp(36px, calc((var(--vh) * 100 - 41px) / 6), 60px);
-		--letter-w: clamp(34px, 4.6vw, 52px);
-		--move-w: clamp(150px, 22vw, 240px);
-		--letters-w: calc(var(--letter-w) * 5 + var(--gap) * 4);
-		--game-w: calc(100vw - var(--move-w) - var(--letters-w) - 32px);
-		--game-h: calc(var(--vh) * 100);
-		--cx: calc(16px + var(--move-w) + var(--game-w) / 2);
-	}
-
-	.touch-controls {
-		// 盤面の上を覆うので、ボタン以外は下の要素を押せるようにする
-		pointer-events: none;
-		flex-direction: row;
+// スマホの横向きは高さが足りず盤面が小さくなりすぎるため、縦向きを案内する
+@media screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+	body::after {
+		content: "スマホを縦向きにしてください。";
+		position: fixed;
+		inset: 0;
+		z-index: 12;
+		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		height: 100%;
-		padding: 0 8px;
-	}
-	.touch-key {
-		pointer-events: auto;
-	}
-	.touch-move {
-		width: var(--move-w);
-		margin: 0;
-		.touch-key {
-			height: clamp(48px, calc(var(--vh) * 17), 72px);
-		}
-	}
-	.touch-letters {
-		--letter-w: inherit;
-		width: var(--letters-w);
-		.touch-key {
-			width: var(--letter-w);
-		}
-	}
-	.touch-row {
-		flex-direction: column;
-		justify-content: flex-start;
+		justify-content: center;
+		background-color: #f7f7f7;
+		font-size: 20px;
 	}
 }

@@ -47,20 +47,17 @@ const createGroup = (className: string, children: HTMLElement[]) => {
 	return group;
 };
 
-const createLetterRow = (letters: string) => {
-	const buttons = [...letters].map((letter) =>
-		createButton({
-			label: letter,
-			key: letter.toLowerCase(),
-			code: letter.charCodeAt(0),
-		}),
+const createLetterRow = (letters: string) =>
+	createGroup(
+		"touch-row",
+		[...letters].map((letter) =>
+			createButton({
+				label: letter,
+				key: letter.toLowerCase(),
+				code: letter.charCodeAt(0),
+			}),
+		),
 	);
-	// 横向きでは5文字ずつに折り返す
-	return createGroup("touch-row", [
-		createGroup("touch-half", buttons.slice(0, 5)),
-		createGroup("touch-half", buttons.slice(5)),
-	]);
-};
 
 document.body.append(
 	createGroup("touch-controls", [
