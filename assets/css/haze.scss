@@ -183,6 +183,42 @@ $box-size: 40vh;
 	z-index: 10;
 }
 
+// PC では画像の代わりに、左上に「く」の字型の線を出す。
+// 条件は _mobile.scss の mobile と逆で、スマホ・タブレットは画像のまま
+@media screen and (min-width: 1050.02px) and (pointer: fine),
+	screen and (min-width: 1050.02px) and (pointer: none) {
+	.menu-link {
+		position: absolute;
+		top: 24px;
+		left: 24px;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		transition: opacity 0.1s;
+		&::before {
+			content: "";
+			width: 20px;
+			height: 20px;
+			border: solid black;
+			border-width: 0 0 2px 2px;
+			// 回転で左に寄って見えるぶんを右へ戻す
+			transform: translateX(5px) rotate(45deg);
+		}
+		&:hover {
+			opacity: 0.5;
+		}
+		&:focus-visible {
+			outline: 3px solid #0060df;
+		}
+	}
+	.menu-img {
+		display: none;
+	}
+}
+
 // stage5
 body.stage5 {
 	--box-size: min(40vh, 25vw);
