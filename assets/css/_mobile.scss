@@ -78,8 +78,7 @@
 
 	.buttonWB {
 		top: calc(var(--cy) - var(--u) * 48);
-		// 左上は「メニューに戻る」が使うので、右上に置く
-		left: calc(var(--cx) + var(--u) * 30);
+		left: calc(var(--cx) - var(--u) * 48);
 		transform: none;
 		width: calc(var(--u) * 18);
 		height: calc(var(--u) * 18);
@@ -93,9 +92,13 @@
 		white-space: nowrap;
 	}
 
-	.menu-link {
-		top: 4px;
-		left: 4px;
+	.menu-img {
+		top: calc(var(--cy) - var(--u) * 48);
+		right: auto;
+		bottom: auto;
+		left: calc(var(--cx) + var(--u) * 48);
+		transform: translateX(-100%);
+		width: max(44px, calc(var(--u) * 13));
 	}
 
 	.clear-message {
