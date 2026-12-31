@@ -87,7 +87,6 @@ a {
 		flex-direction: column;
 		margin: 0;
 		padding: 0 20px 40px;
-		font-family: $ui-font;
 	}
 	.main-left,
 	.main-right {
@@ -95,7 +94,6 @@ a {
 	}
 	.title {
 		margin: 56px auto 40px;
-		font-family: serif;
 		font-size: 56px;
 		letter-spacing: 0.12em;
 		// 最後の文字の後ろに付く字間のぶん、中央へ戻す
@@ -109,7 +107,6 @@ a {
 			border: 0;
 			color: #666;
 			font-size: 13px;
-			font-weight: 600;
 		}
 		li, p {
 			margin: 0;
@@ -126,8 +123,11 @@ a {
 	.main-right {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 10px;
+		box-sizing: border-box;
 		margin-top: 16px;
+		// 盤面のマスのように、隣り合うボタンで線を共有する
+		border: solid black;
+		border-width: 1px 0 0 1px;
 		a, button {
 			display: flex;
 			align-items: center;
@@ -136,15 +136,14 @@ a {
 			min-height: 56px;
 			margin: 0;
 			padding: 0 4px;
-			border: 0;
-			border-radius: 14px;
+			border: solid black;
+			border-width: 0 1px 1px 0;
 			background-color: white;
-			box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
 			font-family: inherit;
-			font-size: 15px;
-			font-weight: 600;
+			font-size: 16px;
 			&:active {
-				opacity: 0.6;
+				background-color: black;
+				color: white;
 			}
 		}
 		br {
@@ -160,8 +159,6 @@ a {
 		}
 		br + a {
 			grid-column: 1 / -1;
-			background-color: #e4e4e7;
-			box-shadow: none;
 		}
 	}
 
@@ -179,10 +176,8 @@ a {
 			margin: 0 0 12px;
 			scroll-margin: 76px 0 20px;
 			&:not(:has(ul)) {
-				padding: 16px;
-				border-radius: 14px;
-				background-color: white;
-				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+				padding-top: 14px;
+				border-top: 1px solid black;
 			}
 		}
 	}
@@ -202,15 +197,17 @@ a {
 		width: auto;
 		margin: 0 -20px 12px;
 		padding: 8px 20px;
+		border: 0;
 		overflow-x: auto;
 		background-color: #f7f7f7;
 		scrollbar-width: none;
 		button {
 			flex: none;
 			min-height: 44px;
-			padding: 0 16px;
-			border-radius: 22px;
-			font-size: 14px;
+			padding: 0 14px;
+			border-width: 0;
+			background-color: #e8e8e8;
+			font-size: 15px;
 			&.is-selected {
 				background-color: black;
 				color: white;

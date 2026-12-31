@@ -128,7 +128,6 @@
 
 	.displayClear {
 		gap: 20px;
-		font-family: $ui-font;
 		img {
 			height: auto;
 			width: min(62vw, 420px);
@@ -142,10 +141,8 @@
 	}
 	.clear-message {
 		font-size: 22px;
-		font-weight: 600;
 		#allclear ~ & {
 			font-size: 15px;
-			font-weight: 400;
 		}
 	}
 	.clear-links {
@@ -156,11 +153,8 @@
 	}
 	.link-button {
 		padding: 17px 20px;
-		border: 0;
-		border-radius: 14px;
-		background-color: #e9e9eb;
-		font-size: 16px;
-		font-weight: 600;
+		border: 1px solid black;
+		font-size: 17px;
 		text-align: center;
 		&:first-child:not(:last-child) {
 			background-color: black;
@@ -184,7 +178,6 @@
 		width: 100%;
 		height: var(--controls-h);
 		padding: 0 12px var(--bottom);
-		font-family: $ui-font;
 	}
 
 	.touch-key {
@@ -196,21 +189,19 @@
 		margin: 0;
 		padding: 0;
 		border: 0;
-		border-radius: 14px;
-		background-color: white;
-		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+		border-radius: 0;
+		background-color: #e8e8e8;
 		color: black;
 		font-family: inherit;
-		font-size: 15px;
-		font-weight: 600;
+		font-size: 17px;
 		line-height: 1;
 		touch-action: manipulation;
 		-webkit-tap-highlight-color: transparent;
 		cursor: pointer;
-		transition: transform 0.1s, background-color 0.1s;
+		transition: background-color 0.1s;
 		&:active {
-			transform: scale(0.94);
-			background-color: #d9d9dc;
+			background-color: black;
+			color: white;
 		}
 		&:focus-visible {
 			outline: 3px solid #0060df;
@@ -221,9 +212,9 @@
 			height: 24px;
 			fill: none;
 			stroke: currentColor;
-			stroke-width: 2;
-			stroke-linecap: round;
-			stroke-linejoin: round;
+			stroke-width: 1.5;
+			stroke-linecap: square;
+			stroke-linejoin: miter;
 		}
 	}
 
@@ -242,16 +233,13 @@
 	.touch-right { grid-area: right; }
 	.touch-abc {
 		grid-area: abc;
-		background-color: #e4e4e7;
-		box-shadow: none;
 		&[aria-expanded="true"] {
-			background-color: #c9c9ce;
+			background-color: #c8c8c8;
 		}
 	}
 	.touch-enter {
 		grid-area: enter;
 		background-color: black;
-		box-shadow: none;
 		color: white;
 		&:active {
 			background-color: #444;
@@ -267,14 +255,10 @@
 		.touch-key {
 			width: var(--letter-w);
 			height: var(--letter-h);
-			border-radius: 8px;
-			font-size: 19px;
-			font-weight: 400;
+			font-size: 20px;
 		}
 		.touch-backspace {
 			width: calc(var(--letter-w) * 1.5);
-			background-color: #e4e4e7;
-			box-shadow: none;
 		}
 	}
 	.touch-row {
@@ -295,7 +279,6 @@
 		align-items: center;
 		justify-content: center;
 		background-color: #f7f7f7;
-		font-family: $ui-font;
 		font-size: 18px;
 	}
 }
