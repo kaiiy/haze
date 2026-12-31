@@ -2,6 +2,7 @@ import $ from 'jquery';
 
 import 'normalize.css'
 import "/assets/css/haze.scss"
+import { showClear } from '../clear';
 
 let displayHere = () => {
 	$('#box-1').css('border', '1px solid black');
@@ -134,9 +135,7 @@ let rotateArrow2 = () => {
 
 	if (clear_flag1 && clear_flag2) {
 		clear_flag = true;
-		$('.displayClear').css('display', 'block');
-		displayShareButton();
-		setTimeout("alert('Number: 3')", 500);
+		showClear('Number: 3', { label: 'STAGE 6 へ進む', href: '/stages/stage6.html' });
 	}
 };
 
@@ -239,16 +238,6 @@ let canDown2 = () => {
 	}
 	return flag;
 };
-let displayShareButton = () => {
-	let window_width = window.innerWidth;
-	let window_height = window.innerHeight;
-	let clear_width = $('.displayClear img').width();
-	let clear_height = $('.displayClear img').height();
-	$('.share-btn').css({
-		top: window_height / 2 + clear_height / 2 + 'px',
-		right: window_width / 2 - clear_width / 2 + 'px',
-	});
-};
 
 const width = 5;
 const height = 4;
@@ -310,15 +299,10 @@ let point = [1, 1];
 let point2 = [4, 1];
 let goalPoint = [3, 0];
 let goalPoint2 = [0, 1];
-const windowHeight = window.innerHeight;
-let arrowWidth = (windowHeight * 0.98 * 155 * 0.5) / 909;
 
 let clear_flag = false;
 let clear_flag1 = false;
 let clear_flag2 = false;
-
-$('#ue-img').css('left', 'calc(44vw - 30vh - ' + arrowWidth + 'px)');
-$('#ue-img2').css('right', 'calc(44vw - 30vh - ' + arrowWidth + 'px)');
 
 displayHere();
 displayHere2();

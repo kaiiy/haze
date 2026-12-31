@@ -2,6 +2,7 @@ import $ from 'jquery';
 
 import 'normalize.css'
 import "/assets/css/haze.scss"
+import { showClear } from '../clear';
 
 let displayHere = () => {
 	switch (currentFace[here][0]) {
@@ -322,16 +323,6 @@ let updateCurrentStatus = (direction) => {
 let updateCurrentFace = () => {
 	currentFace = rotateFace(allFaces[currentStatus[0] - 1], currentStatus[1]);
 };
-let displayShareButton = () => {
-	let window_width = window.innerWidth;
-	let window_height = window.innerHeight;
-	let clear_width = $('.displayClear img').width();
-	let clear_height = $('.displayClear img').height();
-	$('.share-btn').css({
-		top: window_height / 2 + clear_height / 2 + 'px',
-		right: window_width / 2 - clear_width / 2 + 'px',
-	});
-};
 
 const width = 3;
 const height = 3;
@@ -474,10 +465,8 @@ $('html').keyup((e) => {
 					if (comparedStr3[cnt3] == e.which) cnt3++;
 					else cnt3 = 0;
 					if (cnt == 4 || cnt2 == 3 || cnt3 == 7) {
-						$('.displayClear').css('display', 'block');
+						showClear('Number: 9', { label: 'ALL CLEAR へ進む', href: '/allclear.html' });
 						clear_flag = true;
-						displayShareButton();
-						setTimeout("alert('Number: 9')", 500);
 					}
 				}
 				break;

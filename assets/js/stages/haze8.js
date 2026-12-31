@@ -2,6 +2,7 @@ import $ from 'jquery';
 
 import 'normalize.css'
 import "/assets/css/haze.scss"
+import { showClear } from '../clear';
 
 let displayHere = () => {
 	$('.box').css('border', '1px solid black');
@@ -44,11 +45,9 @@ let displayHere = () => {
 		if (cells[i] == 1) cnt++;
 	}
 	if (cnt == width * height - 1) {
-		$('.displayClear').css('display', 'block');
+		showClear('Number: 4', { label: 'STAGE 9-1 へ進む', href: '/stages/stage9_1.html' });
 		clear_flag = true;
 		$('.box').css('background-color', 'black');
-		displayShareButton();
-		setTimeout("alert('Number: 4')", 500);
 	}
 };
 
@@ -102,16 +101,6 @@ let canDown = () => {
 		}
 	}
 	return flag;
-};
-let displayShareButton = () => {
-	let window_width = window.innerWidth;
-	let window_height = window.innerHeight;
-	let clear_width = $('.displayClear img').width();
-	let clear_height = $('.displayClear img').height();
-	$('.share-btn').css({
-		top: window_height / 2 + clear_height / 2 + 'px',
-		right: window_width / 2 - clear_width / 2 + 'px',
-	});
 };
 
 let width = 7;

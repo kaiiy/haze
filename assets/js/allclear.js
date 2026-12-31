@@ -2,6 +2,7 @@ import $ from 'jquery';
 
 import 'normalize.css'
 import "/assets/css/haze.scss"
+import { showClear } from './clear';
 
 let displayHere = () => {
 	$('.box').css('border', '1px solid black');
@@ -101,16 +102,6 @@ let canDown = () => {
 	}
 	return flag;
 };
-let displayShareButton = () => {
-	let window_width = window.innerWidth;
-	let window_height = window.innerHeight;
-	let clear_width = $('.displayClear img').width();
-	let clear_height = $('.displayClear img').height();
-	$('.share-btn').css({
-		top: window_height / 2 + clear_height / 2 + 'px',
-		right: window_width / 2 - clear_width / 2 + 'px',
-	});
-};
 
 let width = 3;
 let height = 4;
@@ -162,10 +153,8 @@ $('html').keyup((e) => {
 				if (check[cnt] === here + 1) cnt++;
 				else cnt = 0;
 				if (cnt === 7) {
-					$('.displayClear').css('display', 'block');
+					showClear('全ステージクリアおめでとうございます！クリア画像は共有していただいて構いません。遊んでいただきありがとうございました！');
 					clear_flag = true;
-					displayShareButton();
-					setTimeout("alert('全ステージクリアおめでとうございます！クリア画像は共有していただいて構いません。遊んでいただきありがとうございました！')", 500);
 				}
 				break;
 		}

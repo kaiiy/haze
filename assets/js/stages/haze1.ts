@@ -1,6 +1,7 @@
 import $ from "jquery";
 import "normalize.css";
 import "../../css/haze.scss";
+import { showClear } from "../clear";
 
 type Cells = (number | string)[][];
 type Point = [number, number];
@@ -33,8 +34,7 @@ const rotateDirectionIndicator = (
 	goalPoint: Point,
 ): void => {
 	if (isAtGoal(currentPoint, goalPoint)) {
-		$(".displayClear").css("display", "block");
-		setTimeout(() => alert("Number: 5"), 500);
+		showClear("Number: 5", { label: "STAGE 2 へ進む", href: "/stages/stage2.html" });
 	}
 };
 
