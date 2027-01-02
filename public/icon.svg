@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">HAZE</title>
+  <desc id="desc">An empty square frame.</desc>
+  <rect width="1024" height="1024" fill="#f7f7f7"/>
+  <rect x="172" y="172" width="680" height="680" fill="none" stroke="#101010" stroke-width="72"/>
+</svg>
