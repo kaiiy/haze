@@ -35,9 +35,15 @@ a {
 		line-height: 100%;
 		transition: background-color 0.1s;
 		cursor: pointer;
-		&:hover, &.is-selected {
+		&.is-selected {
 			background-color: black;
 			color: white;
+		}
+		@media (hover: hover) {
+			&:hover {
+				background-color: black;
+				color: white;
+			}
 		}
 		&:focus-visible {
 			outline: 3px solid #0060df;
@@ -74,6 +80,10 @@ a {
 	overflow-y: auto;
 }
 
+.hint-header {
+	display: contents;
+}
+
 .menu-link.hint-back,
 .page-header,
 .top-nav,
@@ -86,6 +96,9 @@ a {
 	body.menu {
 		background-color: #f7f7f7;
 		-webkit-tap-highlight-color: transparent;
+	}
+	a, button {
+		touch-action: manipulation;
 	}
 	.main-container {
 		flex-direction: column;
@@ -209,8 +222,13 @@ a {
 	.page-about,
 	.page-stages {
 		.page-header {
-			position: relative;
+			position: sticky;
+			top: var(--safe-top);
+			z-index: 1;
 			display: block;
+			margin: 0 -20px;
+			padding: 0 20px;
+			background-color: #f7f7f7;
 			.title {
 				margin: 0;
 				font-size: 22px;
@@ -246,13 +264,6 @@ a {
 	}
 	// ステージ選択: 1行に1つずつ並べる。見出しと戻るボタンは上に固定する
 	.page-stages {
-		.page-header {
-			position: sticky;
-			top: var(--safe-top);
-			z-index: 1;
-			margin: 0 -20px;
-			background-color: #f7f7f7;
-		}
 		.main-right {
 			grid-template-columns: 1fr;
 			a {
@@ -276,29 +287,40 @@ a {
 		}
 	}
 
-	// ヒントページ: ステージのボタンを横に並べて上に固定し、ヒントをその下に出す
+	// ヒントページ: 見出しとステージ選択を上に固定し、ヒントをその下に出す
 	.hint-left {
 		display: contents;
-		.title {
-			order: 0;
-			margin: 0;
-			font-size: 22px;
-			line-height: 56px;
-		}
 		.caution {
 			order: 2;
 			margin: 0 0 12px;
-			scroll-margin: calc(var(--safe-top) + 76px) 0 calc(env(safe-area-inset-bottom) + 84px);
+			scroll-margin: calc(var(--safe-top) + 132px) 0 calc(env(safe-area-inset-bottom) + 84px);
 			&:not(:has(ul)) {
 				padding-top: 14px;
 				border-top: 1px solid black;
 			}
 		}
 	}
-	.menu-link.hint-back {
-		top: calc(var(--safe-top) + 4px);
-		left: 4px;
+	.hint-header {
+		position: sticky;
+		top: var(--safe-top);
+		z-index: 2;
+		order: 0;
 		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 56px;
+		margin: 0 -20px;
+		background-color: #f7f7f7;
+		.title {
+			margin: 0;
+			font-size: 22px;
+			line-height: 56px;
+		}
+		.menu-link.hint-back {
+			top: 4px;
+			left: 4px;
+			display: flex;
+		}
 	}
 	// 次のヒントは、親指の届く画面の下から出す
 	.next-hint {
@@ -325,7 +347,7 @@ a {
 	}
 	.hint-left ~ .main-right {
 		position: sticky;
-		top: var(--safe-top);
+		top: calc(var(--safe-top) + 56px);
 		z-index: 1;
 		order: 1;
 		display: flex;
@@ -338,6 +360,7 @@ a {
 		overflow-x: auto;
 		background-color: #f7f7f7;
 		scrollbar-width: none;
+		scroll-snap-type: x proximity;
 		button {
 			flex: none;
 			min-height: 44px;
@@ -345,9 +368,13 @@ a {
 			border-width: 0;
 			background-color: #e8e8e8;
 			font-size: 15px;
+			scroll-snap-align: start;
 			&.is-selected {
 				background-color: black;
 				color: white;
+			}
+			&:active {
+				opacity: 0.6;
 			}
 		}
 		// 左上の線で戻れるので、重ねて出さない

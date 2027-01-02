@@ -49,7 +49,14 @@
 		overscroll-behavior: none;
 		// スワイプを操作に使うので、スクロールさせない
 		touch-action: pinch-zoom;
+		-webkit-tap-highlight-color: transparent;
 		--arrow-size: calc(var(--u) * 90);
+	}
+
+	.stage-name,
+	.touch-controls,
+	.displayClear {
+		font-family: serif;
 	}
 
 	.stage-name {
@@ -68,6 +75,7 @@
 	.menu-link {
 		top: calc(var(--safe-top) + (var(--header-base) - 48px) / 2);
 		left: 4px;
+		touch-action: manipulation;
 		&::before {
 			width: 12px;
 			height: 12px;
@@ -114,11 +122,16 @@
 	}
 
 	.buttonWB {
-		top: calc(var(--cy) - var(--u) * 48);
-		left: calc(var(--cx) - var(--u) * 48);
+		top: calc(var(--cy) - var(--u) * 9);
+		left: calc(var(--cx) - var(--u) * 40);
 		transform: none;
 		width: calc(var(--u) * 18);
 		height: calc(var(--u) * 18);
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		&:active {
+			opacity: 0.6;
+		}
 	}
 
 	.wrap {
@@ -163,6 +176,7 @@
 		border: 1px solid black;
 		font-size: 17px;
 		text-align: center;
+		touch-action: manipulation;
 		&:first-child:not(:last-child) {
 			background-color: black;
 			color: white;

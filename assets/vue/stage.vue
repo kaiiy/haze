@@ -1,10 +1,9 @@
 <template>
   <img v-for="a in v.arrows" v-show="a.visible" :key="a.id" :id="a.id" :src="a.src" class="img-arrow"
     :style="{ transform: `rotate(${a.angle}deg)` }" />
-  <template v-if="v.walking !== undefined">
-    <div class="changeWB buttonWB" @click="toggle(false)"></div>
-    <div v-show="!v.walking" class="changeW buttonWB" @click="toggle(true)"></div>
-  </template>
+  <button v-if="v.walking !== undefined" type="button" class="buttonWB" :class="v.walking ? 'changeWB' : 'changeW'"
+    aria-label="丸を切り替える" :aria-pressed="v.walking" @mousedown.prevent @click="toggleButton"
+    @keydown.enter.stop @keydown.space.stop @keyup.enter.stop @keyup.space.stop></button>
   <div v-for="(b, i) in v.boxes" :key="i" :id="b.id" :class="b.id ? 'box2' : 'box'"
     :style="{ backgroundColor: b.bg, borderWidth: b.borders.map((px) => `${px}px`).join(' ') }">{{ b.text }}</div>
   <div v-if="v.typed !== undefined" class="wrap">
@@ -42,6 +41,10 @@ const press = (key: string) => input(new KeyboardEvent('keyup', { key }));
 const toggle = (walking: boolean) => {
   if (!v.cleared) stage.toggle?.(walking);
 };
+const toggleButton = (e: MouseEvent) => {
+  toggle(!v.walking);
+  (e.currentTarget as HTMLElement).blur();
+};
 
 // リンクを Enter で開くと、キーを離した時の keyup が次のステージに届く。
 // このステージで押し始めたキーだけを入力として扱う。
@@ -57,7 +60,7 @@ const onKeyup = (e: KeyboardEvent) => {
 const SWIPE_PX = 30;
 let swipe: { id: number; x: number; y: number } | undefined;
 const onPointerdown = (e: PointerEvent) => {
-  const onControl = (e.target as Element).closest('.touch-controls, .displayClear, a');
+  const onControl = (e.target as Element).closest('.touch-controls, .displayClear, a, .buttonWB');
   swipe = e.pointerType === 'touch' && e.isPrimary && !onControl ? { id: e.pointerId, x: e.clientX, y: e.clientY } : undefined;
 };
 // ブラウザにスクロールとして扱わせない。扱わせると、スワイプ直後の最初のタップが無視される

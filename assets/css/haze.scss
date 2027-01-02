@@ -61,12 +61,15 @@ $box-size: 40vh;
 	display: block;
 	width: 20vh;
 	height: 20vh;
+	margin: 0;
+	padding: 0;
 	text-align: center;
 	line-height: 10vh;
-	font-size: 5vh;
+	font: inherit;
 	border: 1px solid black;
 	border-radius: 50%;
 	box-sizing: border-box;
+	appearance: none;
 	cursor: pointer;
 }
 
@@ -128,9 +131,11 @@ $box-size: 40vh;
 	line-height: 1;
 	text-decoration: none;
 	transition: background-color 0.1s;
-	&:hover {
-		background-color: black;
-		color: white;
+	@media (hover: hover) {
+		&:hover {
+			background-color: black;
+			color: white;
+		}
 	}
 	&:focus-visible {
 		outline: 3px solid #0060df;
@@ -192,7 +197,12 @@ $box-size: 40vh;
 		// 回転で左に寄って見えるぶんを右へ戻す
 		transform: translateX(5px) rotate(45deg);
 	}
-	&:hover {
+	@media (hover: hover) {
+		&:hover {
+			opacity: 0.5;
+		}
+	}
+	&:active {
 		opacity: 0.5;
 	}
 	&:focus-visible {
@@ -253,8 +263,10 @@ body.stage5 {
 	transition: opacity 0.5s;
 	opacity: 1;
 	cursor: pointer;
-	&:hover {
-		opacity: 0.5;
+	@media (hover: hover) {
+		&:hover {
+			opacity: 0.5;
+		}
 	}
 	-webkit-user-drag: none;
 }

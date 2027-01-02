@@ -1,8 +1,10 @@
 <template>
     <div class="main-container">
         <div ref="left" class="main-left hint-left">
-            <router-link to="/stages" class="menu-link hint-back" aria-label="ステージ選択に戻る" />
-            <div class="title">HINT</div>
+            <div class="hint-header">
+                <router-link to="/stages" class="menu-link hint-back" aria-label="ステージ選択に戻る" />
+                <div class="title">HINT</div>
+            </div>
             <div class="caution">
                 <ul>
                     <li>ステージのボタンを押した回数分、ヒントが出ます。</li>
