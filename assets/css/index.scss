@@ -1,7 +1,7 @@
 @import "common";
 
 body.menu {
-	padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 	background-color: white;
 	font-family: serif;
 }
@@ -90,7 +90,7 @@ a {
 	.main-container {
 		flex-direction: column;
 		margin: 0;
-		padding: 0 20px 40px;
+		padding: 0 20px calc(env(safe-area-inset-bottom) + 40px);
 	}
 	.main-left,
 	.main-right {
@@ -167,8 +167,8 @@ a {
 		.main-left {
 			display: flex;
 			flex-direction: column;
-			min-height: 100vh;
-			min-height: 100dvh;
+			min-height: calc(100vh - var(--safe-top));
+			min-height: calc(100dvh - var(--safe-top));
 		}
 		.title {
 			margin: auto;
@@ -209,6 +209,7 @@ a {
 	.page-about,
 	.page-stages {
 		.page-header {
+			position: relative;
 			display: block;
 			.title {
 				margin: 0;
@@ -240,7 +241,7 @@ a {
 	.page-stages {
 		.page-header {
 			position: sticky;
-			top: 0;
+			top: var(--safe-top);
 			z-index: 1;
 			margin: 0 -20px;
 			background-color: #f7f7f7;
@@ -280,7 +281,7 @@ a {
 		.caution {
 			order: 2;
 			margin: 0 0 12px;
-			scroll-margin: 76px 0 84px;
+			scroll-margin: calc(var(--safe-top) + 76px) 0 calc(env(safe-area-inset-bottom) + 84px);
 			&:not(:has(ul)) {
 				padding-top: 14px;
 				border-top: 1px solid black;
@@ -288,7 +289,7 @@ a {
 		}
 	}
 	.menu-link.hint-back {
-		top: 4px;
+		top: calc(var(--safe-top) + 4px);
 		left: 4px;
 		display: flex;
 	}
@@ -317,7 +318,7 @@ a {
 	}
 	.hint-left ~ .main-right {
 		position: sticky;
-		top: 0;
+		top: var(--safe-top);
 		z-index: 1;
 		order: 1;
 		display: flex;

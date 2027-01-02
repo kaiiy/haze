@@ -16,7 +16,9 @@
 	:root {
 		--vh: 1vh;
 		--gap: 8px;
-		--header-h: 56px;
+		--safe-top: env(safe-area-inset-top);
+		--header-base: 56px;
+		--header-h: calc(var(--header-base) + var(--safe-top));
 		--pad-key-h: clamp(56px, calc(var(--vh) * 10), 84px);
 		--letter-h: clamp(40px, calc(var(--vh) * 6.4), 52px);
 		--bottom: calc(env(safe-area-inset-bottom) + 12px);
@@ -31,7 +33,7 @@
 	}
 	// 文字キーを開いた分だけ、ほかの部分を詰める
 	:root.letters-open {
-		--header-h: 48px;
+		--header-base: 48px;
 		--bottom: calc(env(safe-area-inset-bottom) + 8px);
 		--pad-key-h: clamp(44px, calc(var(--vh) * 7), 64px);
 		--letters-h: calc(var(--letter-h) * 3 + var(--gap) * 3 + 4px);
@@ -52,19 +54,19 @@
 
 	.stage-name {
 		position: absolute;
-		top: 0;
+		top: var(--safe-top);
 		left: 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		width: 100%;
-		height: var(--header-h);
+		height: var(--header-base);
 		font-size: 17px;
 		letter-spacing: 0.08em;
 	}
 
 	.menu-link {
-		top: calc((var(--header-h) - 48px) / 2);
+		top: calc(var(--safe-top) + (var(--header-base) - 48px) / 2);
 		left: 4px;
 		&::before {
 			width: 12px;
@@ -275,7 +277,7 @@
 
 // スマホの横向きは高さが足りず盤面が小さくなりすぎるため、縦向きを案内する
 @media screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
-	body.stage::after {
+	body::after {
 		content: "スマホを縦向きにしてください。";
 		position: fixed;
 		inset: 0;
