@@ -252,12 +252,12 @@ a {
 		.notes li {
 			position: relative;
 			margin: 0;
-			padding: 16px 0 16px 1.25em;
+			padding: 8px 0 8px 1.25em;
 			font-size: 17px;
 			&::before {
 				content: "•";
 				position: absolute;
-				top: 16px;
+				top: 8px;
 				left: 0;
 			}
 		}
