@@ -152,9 +152,10 @@
 			max-height: 34vh;
 		}
 		#allclear {
-			width: min(86vw, 640px);
+			width: min(100vw, 720px);
+			max-width: none;
 			height: auto;
-			max-height: 50vh;
+			max-height: 60vh;
 		}
 	}
 	.clear-message {

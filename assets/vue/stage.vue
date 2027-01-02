@@ -19,6 +19,7 @@
     <p class="clear-message">{{ v.message }}</p>
     <div class="clear-links">
       <router-link v-if="next" class="link-button" :to="next.to">{{ next.label }}</router-link>
+      <a class="link-button" :href="shareUrl" target="_blank" rel="noopener noreferrer">Xで共有</a>
       <router-link class="link-button" to="/stages">メニューに戻る</router-link>
     </div>
   </div>
@@ -30,9 +31,14 @@ import type { Stage } from '../js/board';
 import type { NextLink } from '../js/order';
 import TouchControls from './touch.vue';
 
-const props = defineProps<{ name: string; create: () => Stage; next?: NextLink }>();
+const props = defineProps<{ id?: string; name: string; create: () => Stage; next?: NextLink }>();
 const stage = props.create();
 const v = stage.view;
+
+const SHARE_ORIGIN = 'https://haze.kaiix.dev';
+const sharePageUrl = props.id ? `${SHARE_ORIGIN}/stages/${props.id}` : `${SHARE_ORIGIN}/clear`;
+const shareText = props.id ? `HAZE STAGE ${props.id} をクリアしました！` : 'HAZE 全問正解！';
+const shareUrl = `https://x.com/intent/post?url=${encodeURIComponent(sharePageUrl)}&text=${encodeURIComponent(shareText)}`;
 
 const input = (e: KeyboardEvent) => {
   if (!v.cleared) stage.key(e);
