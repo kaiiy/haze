@@ -56,7 +56,7 @@ const router = createRouter({
 		{
 			path: '/stages/:id',
 			component: StageView,
-			props: (to) => ({ name: `STAGE ${to.params.id}`, create: STAGES[to.params.id as StageId], next: nextOf(to.params.id as StageId) }),
+			props: (to) => ({ id: to.params.id as string, name: `STAGE ${to.params.id}`, create: STAGES[to.params.id as StageId], next: nextOf(to.params.id as StageId) }),
 			beforeEnter: (to) => (to.params.id as string) in STAGES || redirect(to),
 			meta: { layout: 'stage' },
 		},
