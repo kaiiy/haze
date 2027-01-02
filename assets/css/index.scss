@@ -227,14 +227,22 @@ a {
 			margin-bottom: 16px;
 		}
 		.notes ul {
+			margin: 0;
 			padding: 0;
 			list-style: none;
 		}
 		.notes li {
+			position: relative;
 			margin: 0;
-			padding: 16px 0;
+			padding: 16px 0 16px 1.25em;
 			border-top: 1px solid black;
 			font-size: 17px;
+			&::before {
+				content: "•";
+				position: absolute;
+				top: 16px;
+				left: 0;
+			}
 		}
 	}
 	// ステージ選択: 1行に1つずつ並べる。見出しと戻るボタンは上に固定する
