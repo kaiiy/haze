@@ -9,10 +9,6 @@ body.stage {
 	height: 100vh;
 }
 
-// 後に読み込むこのファイルに両方置く。index.scss に置くと、_common の display: none に負ける
-@include caution-overlay(sp-caution, $breakpoint-sp, 10, "body.menu");
-@include caution-overlay(sp-caution1000, $breakpoint-sp1000, 10, "body.stage");
-
 body.stage {
 	--arrow-size: 90vh;
 }
@@ -65,12 +61,15 @@ $box-size: 40vh;
 	display: block;
 	width: 20vh;
 	height: 20vh;
+	margin: 0;
+	padding: 0;
 	text-align: center;
 	line-height: 10vh;
-	font-size: 5vh;
+	font: inherit;
 	border: 1px solid black;
 	border-radius: 50%;
 	box-sizing: border-box;
+	appearance: none;
 	cursor: pointer;
 }
 
@@ -132,18 +131,16 @@ $box-size: 40vh;
 	line-height: 1;
 	text-decoration: none;
 	transition: background-color 0.1s;
-	&:hover {
-		background-color: black;
-		color: white;
+	@media (hover: hover) {
+		&:hover {
+			background-color: black;
+			color: white;
+		}
 	}
 	&:focus-visible {
 		outline: 3px solid #0060df;
 		outline-offset: 3px;
 	}
-}
-
-.sp-caution1000 .link-button {
-	margin-top: 24px;
 }
 
 .wrap {
@@ -179,51 +176,37 @@ $box-size: 40vh;
 	opacity: 0;
 }
 
-.menu-img {
+// 左上の「く」の字型の線
+.menu-link {
 	position: absolute;
-	bottom: 5vh;
-	right: 5vh;
-	width: 15vh;
-	&:hover {
-		opacity: 0.6;
-	}
-	-webkit-user-drag: none;
+	top: 24px;
+	left: 24px;
 	z-index: 10;
-}
-
-// PC では画像の代わりに、左上に「く」の字型の線を出す。
-// スマホ・タブレットは画像のまま
-@media screen and (min-width: 1050.02px) and (pointer: fine),
-	screen and (min-width: 1050.02px) and (pointer: none) {
-	.menu-link {
-		position: absolute;
-		top: 24px;
-		left: 24px;
-		z-index: 10;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 48px;
-		height: 48px;
-		transition: opacity 0.1s;
-		&::before {
-			content: "";
-			width: 20px;
-			height: 20px;
-			border: solid black;
-			border-width: 0 0 2px 2px;
-			// 回転で左に寄って見えるぶんを右へ戻す
-			transform: translateX(5px) rotate(45deg);
-		}
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	transition: opacity 0.1s;
+	&::before {
+		content: "";
+		width: 20px;
+		height: 20px;
+		border: solid black;
+		border-width: 0 0 2px 2px;
+		// 回転で左に寄って見えるぶんを右へ戻す
+		transform: translateX(5px) rotate(45deg);
+	}
+	@media (hover: hover) {
 		&:hover {
 			opacity: 0.5;
 		}
-		&:focus-visible {
-			outline: 3px solid #0060df;
-		}
 	}
-	.menu-img {
-		display: none;
+	&:active {
+		opacity: 0.5;
+	}
+	&:focus-visible {
+		outline: 3px solid #0060df;
 	}
 }
 
@@ -280,8 +263,12 @@ body.stage5 {
 	transition: opacity 0.5s;
 	opacity: 1;
 	cursor: pointer;
-	&:hover {
-		opacity: 0.5;
+	@media (hover: hover) {
+		&:hover {
+			opacity: 0.5;
+		}
 	}
 	-webkit-user-drag: none;
 }
+
+@import "mobile";

@@ -48,13 +48,15 @@ const redirect = (to: RouteLocation) => {
 const router = createRouter({
 	history: createWebHistory(),
 	routes: [
-		{ path: '/', component: Top, meta: { title: MENU_TITLE, layout: 'menu' } },
+		{ path: '/', component: Top, props: { page: 'top' }, meta: { title: MENU_TITLE, layout: 'menu' } },
+		{ path: '/about', component: Top, props: { page: 'about' }, meta: { title: MENU_TITLE, layout: 'menu' } },
+		{ path: '/stages', component: Top, props: { page: 'stages' }, meta: { title: MENU_TITLE, layout: 'menu' } },
 		{ path: '/hint', component: Hint, meta: { title: MENU_TITLE, layout: 'menu' } },
-		{ path: '/allclear', component: StageView, props: { create: allclear }, meta: { title: 'ALL CLEAR', layout: 'stage' } },
+		{ path: '/allclear', component: StageView, props: { name: 'ALL CLEAR', create: allclear }, meta: { title: 'ALL CLEAR', layout: 'stage' } },
 		{
 			path: '/stages/:id',
 			component: StageView,
-			props: (to) => ({ create: STAGES[to.params.id as StageId], next: nextOf(to.params.id as StageId) }),
+			props: (to) => ({ name: `STAGE ${to.params.id}`, create: STAGES[to.params.id as StageId], next: nextOf(to.params.id as StageId) }),
 			beforeEnter: (to) => (to.params.id as string) in STAGES || redirect(to),
 			meta: { layout: 'stage' },
 		},

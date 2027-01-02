@@ -1,0 +1,305 @@
+// スマホ・タブレット用のステージ表示。上から順に、見出し、盤面、操作ボタンを置く。
+// 盤面の寸法は、盤面の領域に入る正方形の1辺の 1/100 (--u) を単位にし、PC表示の vh に対応させる。
+
+@mixin mobile {
+	@media screen and (pointer: coarse), screen and (max-width: 1050px) {
+		@content;
+	}
+}
+
+.touch-controls,
+.stage-name {
+	display: none;
+}
+
+@include mobile {
+	:root {
+		--vh: 1vh;
+		--gap: 8px;
+		--safe-top: env(safe-area-inset-top);
+		--header-base: 56px;
+		--header-h: calc(var(--header-base) + var(--safe-top));
+		--pad-key-h: clamp(56px, calc(var(--vh) * 10), 84px);
+		--letter-h: clamp(40px, calc(var(--vh) * 6.4), 52px);
+		--bottom: calc(env(safe-area-inset-bottom) + 12px);
+		--pad-h: calc(var(--pad-key-h) * 2 + 3px);
+		--letters-h: 0px;
+		--controls-h: calc(var(--pad-h) + var(--letters-h) + var(--bottom));
+		--game-w: 100vw;
+		--game-h: calc(var(--vh) * 100 - var(--header-h) - var(--controls-h));
+		--cx: 50vw;
+		--cy: calc(var(--header-h) + var(--game-h) / 2);
+		--u: min(calc(var(--game-w) / 100), calc(var(--game-h) / 100));
+	}
+	// 文字キーを開いた分だけ、ほかの部分を詰める
+	:root.letters-open {
+		--header-base: 48px;
+		--bottom: calc(env(safe-area-inset-bottom) + 8px);
+		--pad-key-h: clamp(44px, calc(var(--vh) * 7), 64px);
+		--letters-h: calc(var(--letter-h) * 3 + var(--gap) * 3 + 4px);
+	}
+	@supports (height: 1dvh) {
+		:root {
+			--vh: 1dvh;
+		}
+	}
+
+	body.stage {
+		height: calc(var(--vh) * 100);
+		overscroll-behavior: none;
+		// スワイプを操作に使うので、スクロールさせない
+		touch-action: pinch-zoom;
+		-webkit-tap-highlight-color: transparent;
+		--arrow-size: calc(var(--u) * 90);
+	}
+
+	.stage-name,
+	.touch-controls,
+	.displayClear {
+		font-family: serif;
+	}
+
+	.stage-name {
+		position: absolute;
+		top: var(--safe-top);
+		left: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: var(--header-base);
+		font-size: 17px;
+		letter-spacing: 0.08em;
+	}
+
+	.menu-link {
+		top: calc(var(--safe-top) + (var(--header-base) - 48px) / 2);
+		left: 4px;
+		touch-action: manipulation;
+		&::before {
+			width: 12px;
+			height: 12px;
+			transform: translateX(3px) rotate(45deg);
+		}
+	}
+
+	.box {
+		top: var(--cy);
+		left: var(--cx);
+		width: calc(var(--u) * 40);
+		height: calc(var(--u) * 40);
+		font-size: calc(var(--u) * 28);
+	}
+
+	#ue-img,
+	#ue-img2,
+	#ue-img3,
+	#ue-img4,
+	#ue-img5,
+	#ue-img6 {
+		top: calc(var(--cy) - var(--arrow-size) / 2);
+		left: var(--cx);
+	}
+
+	body.stage5 {
+		--u5: min(calc(var(--game-w) / 100), calc(var(--game-h) / 50));
+		--box-size: calc(var(--u5) * 22);
+		--arrow-size: calc(var(--u5) * 48);
+
+		.box2 {
+			top: var(--cy);
+			right: auto;
+			transform: translate(-50%, -50%);
+		}
+		#box-1,
+		#ue-img {
+			left: calc(var(--cx) - var(--u5) * 25);
+		}
+		#box-2,
+		#ue-img2 {
+			left: calc(var(--cx) + var(--u5) * 25);
+		}
+	}
+
+	.buttonWB {
+		top: calc(var(--cy) - var(--u) * 9);
+		left: calc(var(--cx) - var(--u) * 40);
+		transform: none;
+		width: calc(var(--u) * 18);
+		height: calc(var(--u) * 18);
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		&:active {
+			opacity: 0.6;
+		}
+	}
+
+	.wrap {
+		top: calc(var(--cy) - var(--u) * 49);
+		bottom: auto;
+		left: var(--cx);
+		font-size: calc(var(--u) * 8);
+		white-space: nowrap;
+	}
+
+	.displayClear {
+		gap: 20px;
+		// 下に固定したボタンの分だけ、中央を上げる
+		padding-bottom: 150px;
+		img {
+			height: auto;
+			width: min(62vw, 420px);
+			max-height: 34vh;
+		}
+		#allclear {
+			width: min(86vw, 640px);
+			height: auto;
+			max-height: 50vh;
+		}
+	}
+	.clear-message {
+		font-size: 22px;
+		#allclear ~ & {
+			font-size: 15px;
+		}
+	}
+	.clear-links {
+		flex-direction: column;
+		position: absolute;
+		bottom: calc(env(safe-area-inset-bottom) + 20px);
+		width: min(100vw - 40px, 420px);
+		gap: 12px;
+	}
+	.link-button {
+		box-sizing: border-box;
+		padding: 19px 20px;
+		border: 1px solid black;
+		font-size: 17px;
+		text-align: center;
+		touch-action: manipulation;
+		&:first-child:not(:last-child) {
+			background-color: black;
+			color: white;
+		}
+		&:active {
+			opacity: 0.6;
+		}
+	}
+
+	.touch-controls {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		z-index: 1;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-between;
+		width: 100%;
+		height: var(--controls-h);
+		padding: 0 0 var(--bottom);
+	}
+
+	.touch-key {
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background-color: #e8e8e8;
+		color: black;
+		font-family: inherit;
+		font-size: 17px;
+		line-height: 1;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+		cursor: pointer;
+		transition: background-color 0.1s;
+		&:active {
+			background-color: black;
+			color: white;
+		}
+		&:focus-visible {
+			outline: 3px solid #0060df;
+			outline-offset: 2px;
+		}
+		svg {
+			width: 28px;
+			height: 28px;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.5;
+			stroke-linecap: square;
+			stroke-linejoin: miter;
+		}
+	}
+
+	// 盤面のマスのように線を共有する3列2行。画面の幅いっぱいに置き、押せる範囲を広く取る
+	.touch-pad {
+		display: grid;
+		grid-template:
+			"abc up enter" var(--pad-key-h)
+			"left down right" var(--pad-key-h) / 1fr 1fr 1fr;
+		gap: 1px;
+		box-sizing: border-box;
+		width: 100%;
+		border: solid black;
+		border-width: 1px 0;
+		background-color: black;
+		.touch-key {
+			background-color: #f7f7f7;
+			&:active,
+			&[aria-expanded="true"] {
+				background-color: black;
+				color: white;
+			}
+		}
+	}
+	.touch-up { grid-area: up; }
+	.touch-left { grid-area: left; }
+	.touch-down { grid-area: down; }
+	.touch-right { grid-area: right; }
+	.touch-abc { grid-area: abc; }
+	.touch-enter { grid-area: enter; }
+
+	.touch-letters {
+		--key-gap: 5px;
+		--letter-w: min(calc((100vw - 24px - var(--key-gap) * 9) / 10), 56px);
+		display: flex;
+		flex-direction: column;
+		gap: var(--gap);
+		.touch-key {
+			width: var(--letter-w);
+			height: var(--letter-h);
+			font-size: 20px;
+		}
+		.touch-backspace {
+			width: calc(var(--letter-w) * 1.5);
+		}
+	}
+	.touch-row {
+		display: flex;
+		justify-content: center;
+		gap: var(--key-gap);
+	}
+}
+
+// スマホの横向きは高さが足りず盤面が小さくなりすぎるため、縦向きを案内する
+@media screen and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+	body::after {
+		content: "スマホを縦向きにしてください。";
+		position: fixed;
+		inset: 0;
+		z-index: 12;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #f7f7f7;
+		font-size: 18px;
+	}
+}

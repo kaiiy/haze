@@ -1,6 +1,7 @@
 @import "common";
 
 body.menu {
+	padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 	background-color: white;
 	font-family: serif;
 }
@@ -34,9 +35,15 @@ a {
 		line-height: 100%;
 		transition: background-color 0.1s;
 		cursor: pointer;
-		&:hover, &.is-selected {
+		&.is-selected {
 			background-color: black;
 			color: white;
+		}
+		@media (hover: hover) {
+			&:hover {
+				background-color: black;
+				color: white;
+			}
 		}
 		&:focus-visible {
 			outline: 3px solid #0060df;
@@ -71,4 +78,308 @@ a {
 	align-self: flex-start;
 	max-height: 100vh;
 	overflow-y: auto;
+}
+
+.hint-header {
+	display: contents;
+}
+
+.menu-link.hint-back,
+.page-header,
+.top-nav,
+.next-hint {
+	display: none;
+}
+
+// スマホの縦向き: 1列にし、トップ、注意事項、ステージ選択を別ページにする
+@media screen and (max-width: $breakpoint-sp) and (orientation: portrait) {
+	body.menu {
+		background-color: #f7f7f7;
+		-webkit-tap-highlight-color: transparent;
+	}
+	a, button {
+		touch-action: manipulation;
+	}
+	.main-container {
+		flex-direction: column;
+		margin: 0;
+		padding: 0 20px calc(env(safe-area-inset-bottom) + 40px);
+	}
+	.main-left,
+	.main-right {
+		width: 100%;
+	}
+	.title {
+		margin: 56px auto 40px;
+		font-size: 56px;
+		letter-spacing: 0.12em;
+		// 最後の文字の後ろに付く字間のぶん、中央へ戻す
+		text-indent: 0.12em;
+	}
+	.caution {
+		margin-bottom: 20px;
+		padding: 0;
+		.caution-title {
+			margin-bottom: 6px;
+			border: 0;
+			color: #666;
+			font-size: 13px;
+		}
+		li, p {
+			margin: 0;
+			font-size: 16px;
+		}
+		ul {
+			margin: 0;
+			padding-left: 1.2em;
+		}
+		li + li {
+			margin-top: 8px;
+		}
+	}
+	.main-right {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		box-sizing: border-box;
+		margin-top: 16px;
+		// 盤面のマスのように、隣り合うボタンで線を共有する
+		border: solid black;
+		border-width: 1px 0 0 1px;
+		a, button {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: auto;
+			min-height: 56px;
+			margin: 0;
+			padding: 0 4px;
+			border: solid black;
+			border-width: 0 1px 1px 0;
+			background-color: white;
+			font-family: inherit;
+			font-size: 16px;
+			&:active {
+				background-color: black;
+				color: white;
+			}
+		}
+		br {
+			display: none;
+		}
+	}
+	.page-top .main-right,
+	.page-top .notes,
+	.page-about .main-right,
+	.page-about .main-left > :not(.notes),
+	.page-about .notes .caution-title,
+	.page-stages .main-left {
+		display: none;
+	}
+	.page-top {
+		padding-bottom: 0;
+		.main-left {
+			display: flex;
+			flex-direction: column;
+			min-height: calc(100vh - var(--safe-top));
+			min-height: calc(100dvh - var(--safe-top));
+		}
+		.title {
+			margin: auto;
+			font-size: 72px;
+		}
+		.caution:not(.notes) {
+			display: flex;
+			justify-content: space-between;
+			margin: 0;
+			padding: 12px 0;
+			border-top: 1px solid black;
+			.caution-title {
+				margin: 0;
+				line-height: 1.7;
+			}
+		}
+	}
+	.top-nav {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 12px 0 calc(env(safe-area-inset-bottom) + 20px);
+		.link-button {
+			box-sizing: border-box;
+			padding: 19px 20px;
+			border: 1px solid black;
+			font-size: 17px;
+			text-align: center;
+			&:first-child {
+				background-color: black;
+				color: white;
+			}
+			&:active {
+				opacity: 0.6;
+			}
+		}
+	}
+	.page-about,
+	.page-stages {
+		.page-header {
+			position: sticky;
+			top: var(--safe-top);
+			z-index: 1;
+			display: block;
+			margin: 0 -20px;
+			padding: 0 20px;
+			background-color: #f7f7f7;
+			.title {
+				margin: 0;
+				font-size: 22px;
+				line-height: 56px;
+			}
+			.menu-link {
+				top: 4px;
+				left: 4px;
+			}
+		}
+	}
+	.page-about {
+		.page-header {
+			margin-bottom: 16px;
+		}
+		.notes ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+		.notes li {
+			position: relative;
+			margin: 0;
+			padding: 8px 0 8px 1.25em;
+			font-size: 17px;
+			&::before {
+				content: "•";
+				position: absolute;
+				top: 8px;
+				left: 0;
+			}
+		}
+	}
+	// ステージ選択: 1行に1つずつ並べる。見出しと戻るボタンは上に固定する
+	.page-stages {
+		.main-right {
+			grid-template-columns: 1fr;
+			a {
+				justify-content: space-between;
+				min-height: 60px;
+				padding: 0 20px;
+				font-size: 17px;
+				&::after {
+					content: "";
+					width: 8px;
+					height: 8px;
+					border: solid currentColor;
+					border-width: 1px 1px 0 0;
+					transform: rotate(45deg);
+				}
+			}
+			a:nth-of-type(14) {
+				background-color: black;
+				color: white;
+			}
+		}
+	}
+
+	// ヒントページ: 見出しとステージ選択を上に固定し、ヒントをその下に出す
+	.hint-left {
+		display: contents;
+		.caution {
+			order: 2;
+			margin: 0 0 12px;
+			scroll-margin: calc(var(--safe-top) + 132px) 0 calc(env(safe-area-inset-bottom) + 84px);
+			&:not(:has(ul)) {
+				padding-top: 14px;
+				border-top: 1px solid black;
+			}
+		}
+	}
+	.hint-header {
+		position: sticky;
+		top: var(--safe-top);
+		z-index: 2;
+		order: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 56px;
+		margin: 0 -20px;
+		background-color: #f7f7f7;
+		.title {
+			margin: 0;
+			font-size: 22px;
+			line-height: 56px;
+		}
+		.menu-link.hint-back {
+			top: 4px;
+			left: 4px;
+			display: flex;
+		}
+	}
+	// 次のヒントは、親指の届く画面の下から出す
+	.next-hint {
+		position: fixed;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 1;
+		display: block;
+		height: calc(env(safe-area-inset-bottom) + 64px);
+		padding: 0 20px env(safe-area-inset-bottom);
+		border: 0;
+		border-radius: 0;
+		background-color: black;
+		color: white;
+		font-family: inherit;
+		font-size: 17px;
+		&:active {
+			background-color: #444;
+		}
+	}
+	.main-container:has(.next-hint) {
+		padding-bottom: calc(env(safe-area-inset-bottom) + 84px);
+	}
+	.hint-left ~ .main-right {
+		position: sticky;
+		top: calc(var(--safe-top) + 56px);
+		z-index: 1;
+		order: 1;
+		display: flex;
+		flex-direction: row;
+		gap: 8px;
+		width: auto;
+		margin: 0 -20px 12px;
+		padding: 8px 20px;
+		border: 0;
+		overflow-x: auto;
+		background-color: #f7f7f7;
+		scrollbar-width: none;
+		scroll-snap-type: x proximity;
+		button {
+			flex: none;
+			min-height: 44px;
+			padding: 0 14px;
+			border-width: 0;
+			background-color: #e8e8e8;
+			font-size: 15px;
+			scroll-snap-align: start;
+			&.is-selected {
+				background-color: black;
+				color: white;
+			}
+			&:active {
+				opacity: 0.6;
+			}
+		}
+		// 左上の線で戻れるので、重ねて出さない
+		a {
+			display: none;
+		}
+	}
 }
