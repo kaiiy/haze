@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "yarn build && playwright test"
   },
   "dependencies": {
     "normalize.css": "^8.0.1",
@@ -15,6 +16,7 @@
     "vue-router": "^4.6.5"
   },
   "devDependencies": {
+    "@playwright/test": "1.49.1",
     "@vitejs/plugin-vue": "^5.0.5",
     "sass": "^1.77.5",
     "typescript": "^5.4.5",
