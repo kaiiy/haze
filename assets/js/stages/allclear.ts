@@ -13,7 +13,7 @@ export default (): Stage => {
 		key(e) {
 			if (e.key === 'Enter') {
 				if (entered(here + 1))
-					clear(v, '全ステージクリアおめでとうございます！クリア画像は共有していただいて構いません。遊んでいただきありがとうございました！');
+					clear(v, '全ステージクリアおめでとうございます！共有用URLをコピーしてクリア画像をシェアできます。遊んでいただきありがとうございました！');
 				return;
 			}
 			const n = step(g, here, e);

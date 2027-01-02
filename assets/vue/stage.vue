@@ -19,13 +19,15 @@
     <p class="clear-message">{{ v.message }}</p>
     <div class="clear-links">
       <router-link v-if="next" class="link-button" :to="next.to">{{ next.label }}</router-link>
+      <a v-if="v.allclear" class="link-button" :href="SHARE_URL" @click.prevent="copyShareUrl">{{
+        copied ? '共有用URLをコピーしました' : '共有用URLをコピー' }}</a>
       <router-link class="link-button" to="/stages">メニューに戻る</router-link>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import type { Stage } from '../js/board';
 import type { NextLink } from '../js/order';
 import TouchControls from './touch.vue';
@@ -33,6 +35,40 @@ import TouchControls from './touch.vue';
 const props = defineProps<{ name: string; create: () => Stage; next?: NextLink }>();
 const stage = props.create();
 const v = stage.view;
+
+const SHARE_URL = 'https://haze.kaiix.dev/clear';
+const copied = ref(false);
+let copyTimer: number | undefined;
+
+const copyText = async (text: string) => {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to the textarea fallback (e.g. insecure LAN origin).
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand('copy');
+  textarea.remove();
+  return ok;
+};
+const copyShareUrl = async () => {
+  if (!(await copyText(SHARE_URL))) {
+    window.prompt('共有用URL', SHARE_URL);
+    return;
+  }
+  copied.value = true;
+  window.clearTimeout(copyTimer);
+  copyTimer = window.setTimeout(() => (copied.value = false), 2000);
+};
 
 const input = (e: KeyboardEvent) => {
   if (!v.cleared) stage.key(e);
@@ -84,6 +120,7 @@ onMounted(() => {
   window.addEventListener('keyup', onKeyup);
 });
 onUnmounted(() => {
+  window.clearTimeout(copyTimer);
   window.removeEventListener('pointerdown', onPointerdown);
   window.removeEventListener('pointerup', onPointerup);
   window.removeEventListener('touchmove', onTouchmove);
